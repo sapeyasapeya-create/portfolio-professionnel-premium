@@ -8,7 +8,7 @@ Portfolio **Salesforce DevOps** de **Sophonie Sapeya Kanedja**, présentant son 
 
 ## Points saillants
 
-- **33 pull requests fusionnées** dans le cadre du développement du portfolio
+- **34 pull requests fusionnées** (au 21 décembre 2026) dans le cadre du développement du portfolio
 - **Études de cas** détaillant des projets et des réalisations Salesforce DevOps
 - **Documentation** du projet et de son fonctionnement
 - **CI/CD préparée** pour la livraison continue
