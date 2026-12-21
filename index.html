@@ -1,0 +1,1906 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Sophonie Sapeya Kanedja — Salesforce DevOps Engineer et développeur web (React, TypeScript, Node.js) basé à Ottawa. 33 Pull Requests fusionnées en Open Source. Disponible immédiatement en télétravail.">
+<meta name="author" content="Sophonie Sapeya Kanedja">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Sophonie Sapeya Kanedja — Développeur web & Salesforce DevOps">
+<meta property="og:description" content="Je conçois et développe des expériences web modernes, performantes et évolutives. 33 PR fusionnées sur GitHub, vérifiables en ligne.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:,">
+<title>Sophonie Sapeya Kanedja — Développeur web & Salesforce DevOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafafa; --bg2:#f2f2f4; --card:#ffffff; --ink:#0b0b10; --muted:#55565e; --faint:#8a8b93;
+  --line:#e6e6ea; --accent:#2f5bff; --accent2:#7c3aed; --accent-soft:#eef2ff;
+  --green:#0a7d4f; --green-soft:#e6f5ee; --amber:#9a6200; --amber-soft:#fdf3e0;
+  --shadow:0 1px 2px rgba(11,11,16,.05),0 12px 32px -16px rgba(11,11,16,.14);
+  --shadow-lg:0 2px 4px rgba(11,11,16,.06),0 32px 64px -24px rgba(11,11,16,.22);
+  --radius:18px; --max:1120px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0a0e; --bg2:#101016; --card:#13131a; --ink:#f4f4f7; --muted:#a7a8b3; --faint:#74757f;
+    --line:#23232e; --accent:#6b8cff; --accent2:#a78bfa; --accent-soft:#171c33;
+    --green:#3ecf8e; --green-soft:#0e2a1e; --amber:#f5b94b; --amber-soft:#2c2210;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.6);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.5),0 32px 64px -24px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a0a0e; --bg2:#101016; --card:#13131a; --ink:#f4f4f7; --muted:#a7a8b3; --faint:#74757f;
+  --line:#23232e; --accent:#6b8cff; --accent2:#a78bfa; --accent-soft:#171c33;
+  --green:#3ecf8e; --green-soft:#0e2a1e; --amber:#f5b94b; --amber-soft:#2c2210;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.6);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.5),0 32px 64px -24px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--accent);color:#fff}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer;min-height:2.5rem}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.4rem}
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1rem;min-height:64px;flex-wrap:wrap;padding-top:.4rem;padding-bottom:.4rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink);margin-right:auto;padding:.3rem 0}
+.mono-badge{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:.86rem;letter-spacing:.02em;flex:none}
+.brand-text b{display:block;font-size:.98rem;line-height:1.15;letter-spacing:-.01em}
+.brand-sub{display:block;font-size:.74rem;color:var(--muted);font-weight:600}
+.navlinks{display:flex;gap:.25rem;flex-wrap:wrap;align-items:center}
+.navlinks a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.92rem;padding:.62rem .85rem;border-radius:10px;transition:color .18s,background .18s}
+.navlinks a:hover{color:var(--ink);background:var(--bg2)}
+.navlinks a[aria-current="page"]{color:var(--ink);background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}
+.theme-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;font-size:1.05rem;transition:border-color .18s,transform .18s}
+.theme-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+/* ---------- Pages ---------- */
+.page{display:none}
+.page.active{display:block;animation:pagein .45s cubic-bezier(.22,.8,.3,1)}
+@keyframes pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+section{padding:4.2rem 0}
+.sec-head{max-width:680px;margin-bottom:2.2rem}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.12;margin:0}
+h2{font-size:clamp(1.7rem,3.6vw,2.35rem);font-weight:800}
+.sec-head p{color:var(--muted);margin:.8rem 0 0;font-size:1.04rem}
+/* ---------- Hero ---------- */
+.hero{padding:4.6rem 0 3.6rem;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:560px;background:radial-gradient(520px 300px at 22% 30%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),radial-gradient(460px 280px at 82% 18%,color-mix(in srgb,var(--accent2) 14%,transparent),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.avail{display:inline-flex;align-items:center;gap:.55rem;background:var(--green-soft);color:var(--green);font-weight:800;font-size:.85rem;padding:.45rem .95rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--green) 30%,transparent)}
+.avail i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 45%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero h1{font-size:clamp(2.1rem,5vw,3.45rem);font-weight:800;max-width:21ch;margin:1.4rem 0 0}
+.hero h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:var(--muted);font-size:clamp(1.05rem,2vw,1.22rem);max-width:62ch;margin:1.3rem 0 0}
+.hero .who{margin:1.1rem 0 0;font-weight:700}
+.hero .who span{color:var(--muted);font-weight:600}
+.cta-row{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2.1rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-weight:800;font-size:.96rem;padding:.82rem 1.45rem;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .18s,box-shadow .18s,border-color .18s;min-height:48px}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.accent{background:linear-gradient(92deg,var(--accent),var(--accent2));color:#fff;border:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3.2rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem 1.3rem;box-shadow:var(--shadow)}
+.stat .num{font-size:2.15rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.stat .num em{font-style:normal;color:var(--accent)}
+.stat p{margin:.5rem 0 0;color:var(--muted);font-size:.9rem;font-weight:600;line-height:1.45}
+/* ---------- Cards / grids ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.card .ico{width:46px;height:46px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:1.05rem}
+.card .ico svg{width:23px;height:23px}
+.card h3{font-size:1.13rem;font-weight:800;margin-bottom:.5rem}
+.card p{color:var(--muted);margin:0;font-size:.97rem}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem}
+.tag{font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:600;background:var(--bg2);border:1px solid var(--line);color:var(--muted);padding:.3rem .65rem;border-radius:999px}
+/* Tech */
+.tech-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.tech-group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow)}
+.tech-group h3{font-size:.82rem;font-family:"JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:1rem}
+.pills{display:flex;flex-wrap:wrap;gap:.55rem}
+.pill{font-weight:700;font-size:.93rem;background:var(--bg2);border:1px solid var(--line);padding:.5rem .95rem;border-radius:11px;transition:border-color .18s,color .18s}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+.pill.hot{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent);color:var(--accent)}
+/* OS band */
+.os-band{background:linear-gradient(135deg,#10142b,#1b1040);color:#f2f3ff;border-radius:26px;padding:clamp(1.8rem,4vw,3rem);position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+.os-band::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 45%,transparent),transparent 68%)}
+.os-band .inner{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:2.2rem;align-items:center}
+.os-band h2{color:#fff}
+.os-band p{color:#c3c6e4;margin:.9rem 0 0}
+.os-big{text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:1.9rem 1rem;backdrop-filter:blur(6px)}
+.os-big .n{font-size:4.4rem;font-weight:800;line-height:1;letter-spacing:-.04em;background:linear-gradient(92deg,#8fb0ff,#c4a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.os-big p{margin:.55rem 0 0;font-weight:700;color:#e6e8ff;font-size:.95rem}
+.os-band .btn{margin-top:1.5rem;background:#fff;color:#141433;border:none}
+.note{font-size:.88rem;color:var(--muted)}
+.os-band .note{color:#9aa0c8;margin-top:1rem}
+/* ServiceFlow mock */
+.sf{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden}
+.mock-bar{display:flex;align-items:center;gap:.45rem;padding:.75rem 1rem;border-bottom:1px solid var(--line);background:var(--bg2)}
+.mock-bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.mock-bar i:first-child{background:#ff5f57}.mock-bar i:nth-child(2){background:#febc2e}.mock-bar i:nth-child(3){background:#28c840}
+.mock-bar span{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--faint);margin-left:.5rem}
+.mock-body{padding:1.25rem}
+.mock-body h4{margin:0 0 .2rem;font-size:1rem;letter-spacing:-.01em}
+.mock-body .demo-tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--amber-soft);color:var(--amber);padding:.2rem .55rem;border-radius:6px;margin-bottom:.8rem}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1rem}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:.8rem .85rem}
+.kpi b{display:block;font-size:1.25rem;letter-spacing:-.02em}
+.kpi span{font-size:.72rem;color:var(--muted);font-weight:700}
+.ticket{display:flex;align-items:center;gap:.7rem;padding:.68rem .2rem;border-top:1px solid var(--line);font-size:.88rem}
+.ticket .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.ticket b{font-weight:700}
+.ticket span{color:var(--muted);margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:.74rem;white-space:nowrap}
+.sla{font-size:.7rem;font-weight:800;padding:.16rem .5rem;border-radius:6px}
+.sla.ok{background:var(--green-soft);color:var(--green)}
+.sla.warn{background:var(--amber-soft);color:var(--amber)}
+.checklist{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.65rem}
+.checklist li{display:flex;gap:.65rem;color:var(--muted);font-size:.98rem}
+.checklist li::before{content:"✓";color:var(--green);font-weight:800;flex:none}
+.checklist b{color:var(--ink)}
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.55rem;box-shadow:var(--shadow)}
+.step .no{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--accent);font-size:.85rem}
+.step h3{font-size:1.02rem;margin:.55rem 0 .45rem}
+.step p{color:var(--muted);margin:0;font-size:.92rem}
+/* About */
+.prose{max-width:72ch}
+.prose p{color:var(--muted);margin:0 0 1.1rem}
+.prose p b,.prose li b{color:var(--ink)}
+.honest{background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);border-radius:var(--radius);padding:1.5rem 1.7rem}
+.honest h3{color:var(--amber);font-size:1rem;margin-bottom:.45rem}
+.honest p{color:var(--muted);margin:0;font-size:.96rem}
+/* Projects */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.9rem}
+.filter{border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:800;font-size:.9rem;padding:.6rem 1.1rem;border-radius:999px;transition:all .18s;min-height:42px}
+.filter:hover{color:var(--ink);border-color:var(--accent)}
+.filter[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.proj:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.proj[hidden]{display:none}
+.proj-visual{height:190px;position:relative;display:grid;place-items:center;overflow:hidden}
+.proj-visual.sf-v{background:linear-gradient(135deg,#0e2a5c,#123a7a 55%,#3b2a8f)}
+.proj-visual.os-v{background:linear-gradient(135deg,#10142b,#241254)}
+.proj-visual.ph-v{background:repeating-linear-gradient(45deg,var(--bg2),var(--bg2) 14px,var(--card) 14px,var(--card) 28px)}
+.proj-visual .big{font-size:3.4rem;font-weight:800;color:#fff;letter-spacing:-.04em}
+.proj-visual .cap{position:absolute;bottom:.8rem;left:1rem;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:rgba(255,255,255,.75)}
+.proj-visual.ph-v .cap{color:var(--faint)}
+.proj-visual.ph-v .big{color:var(--faint);font-size:1.5rem}
+.badge{position:absolute;top:.9rem;left:.9rem;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.32rem .7rem;border-radius:999px;background:rgba(255,255,255,.92);color:#141433}
+.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.proj-body{padding:1.6rem;display:flex;flex-direction:column;flex:1}
+.proj-body h3{font-size:1.28rem;margin-bottom:.5rem}
+.proj-body p{color:var(--muted);margin:0;font-size:.96rem;flex:1}
+.proj-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem}
+.btn.small{padding:.6rem 1.05rem;font-size:.9rem;min-height:42px;border-radius:11px}
+.empty-filter{display:none;text-align:center;color:var(--muted);padding:3rem 1rem;border:1.5px dashed var(--line);border-radius:var(--radius)}
+.empty-filter.show{display:block}
+/* Dialog */
+dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:24px;max-width:760px;width:calc(100% - 2rem);max-height:88vh;overflow:auto;padding:0;box-shadow:var(--shadow-lg)}
+dialog::backdrop{background:rgba(8,8,14,.55);backdrop-filter:blur(4px)}
+.dlg-head{position:sticky;top:0;background:var(--card);padding:1.5rem 1.8rem 1rem;border-bottom:1px solid var(--line);display:flex;gap:1rem;align-items:flex-start;z-index:2}
+.dlg-head h3{font-size:1.5rem;flex:1}
+.dlg-close{width:42px;height:42px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:1.1rem}
+.dlg-body{padding:1.4rem 1.8rem 1.9rem}
+.dlg-body h4{margin:1.5rem 0 .45rem;font-size:.8rem;font-family:"JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.dlg-body h4:first-child{margin-top:0}
+.dlg-body p,.dlg-body li{color:var(--muted);font-size:.97rem}
+.dlg-body p{margin:0}
+.dlg-body ul{margin:0;padding-left:1.15rem;display:grid;gap:.35rem}
+/* Repos */
+.repos{display:flex;flex-wrap:wrap;gap:.6rem}
+.repo{font-family:"JetBrains Mono",monospace;font-size:.86rem;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:.62rem .95rem;transition:border-color .18s,color .18s,transform .18s}
+.repo:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.2rem;align-items:start}
+.contact-line{display:flex;gap:1rem;align-items:center;padding:1.05rem 0;border-bottom:1px solid var(--line)}
+.contact-line:last-child{border-bottom:none}
+.contact-line .ico{width:44px;height:44px;flex:none;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.contact-line .ico svg{width:21px;height:21px}
+.contact-line small{display:block;color:var(--faint);font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em}
+.contact-line a,.contact-line b{font-weight:800;color:var(--ink);text-decoration:none;word-break:break-all}
+.contact-line a:hover{color:var(--accent)}
+.copy-btn{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--bg2);color:var(--muted);font-weight:800;font-size:.82rem;border-radius:10px;padding:.55rem .85rem;min-height:40px}
+.copy-btn:hover{color:var(--accent);border-color:var(--accent)}
+form.card{display:grid;gap:1rem}
+label{font-weight:800;font-size:.9rem;display:grid;gap:.4rem}
+input,textarea,select{font:inherit;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;width:100%;min-height:48px}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2.5px solid var(--accent);outline-offset:1px;border-color:transparent}
+footer{border-top:1px solid var(--line);padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));margin-top:2rem}
+footer .wrap{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.92rem}
+footer nav{margin-left:auto;display:flex;gap:.4rem;flex-wrap:wrap}
+footer nav a{color:var(--muted);text-decoration:none;font-weight:700;padding:.55rem .7rem;border-radius:9px}
+footer nav a:hover{color:var(--ink);background:var(--bg2)}
+/* Qualité & tests */
+.code{background:#0d0d14;color:#e8e9f5;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.25rem;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.86rem;line-height:1.7;margin:0}
+.code .c{color:#8a8fb3}
+.report{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.report .stat .num{font-size:1.9rem}
+.pass{color:var(--green);font-weight:800}
+table.qa{width:100%;border-collapse:collapse;font-size:.95rem}
+table.qa th,table.qa td{text-align:left;padding:.8rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+table.qa th{font-family:"JetBrains Mono",monospace;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+table.qa td{color:var(--muted)}table.qa td b{color:var(--ink)}
+.qa-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+@media (max-width:620px){.report{grid-template-columns:1fr}table.qa th:nth-child(3),table.qa td:nth-child(3){display:none}}
+
+/* Case Studies */
+.cs-hero{padding:4.4rem 0 2.6rem;position:relative;overflow:hidden}
+.cs-hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(520px 300px at 18% 28%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 70%),radial-gradient(460px 280px at 84% 16%,color-mix(in srgb,var(--accent2) 13%,transparent),transparent 70%);pointer-events:none}
+.cs-hero .wrap{position:relative}
+.cs-h1{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;max-width:20ch}
+.cs-sub{font-size:clamp(1.05rem,2vw,1.25rem);font-weight:700;color:var(--muted);margin:1rem 0 0}
+.cs-intro{color:var(--muted);max-width:72ch;margin:1.2rem 0 0}
+.cs-intro b{color:var(--ink)}
+.lang-toggle{display:inline-flex;gap:.3rem;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.3rem}
+.lang-toggle button{border:none;background:transparent;color:var(--muted);font-weight:800;font-size:.9rem;padding:.5rem 1.1rem;border-radius:999px;min-height:40px}
+.lang-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.cs-toolbar{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:1.6rem}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.cs-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.7rem;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.cs-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.cs-card:first-child{grid-column:1/-1}
+.cs-rank{font-family:"JetBrains Mono",monospace;font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.cs-card h3{font-size:1.3rem;margin:.55rem 0 .35rem}
+.cs-repo{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--muted);word-break:break-all}
+.cs-card p.desc{color:var(--muted);margin:.8rem 0 0;flex:1}
+.cs-meta{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;margin-top:1.1rem;color:var(--muted);font-size:.88rem;font-weight:600}
+.cs-meta b{color:var(--ink)}
+.cs-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem}
+.merged{display:inline-flex;align-items:center;gap:.4rem;background:var(--green-soft);color:var(--green);font-weight:800;font-size:.8rem;padding:.28rem .7rem;border-radius:999px}
+.cs-detail{display:none}
+.cs-detail.active{display:block;animation:pagein .4s cubic-bezier(.22,.8,.3,1)}
+.cs-back{display:inline-flex;font-weight:800;text-decoration:none;margin-bottom:1.4rem;min-height:44px;align-items:center}
+.cs-detail h2{font-size:clamp(1.7rem,3.6vw,2.5rem);max-width:26ch}
+.cs-verify{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:var(--radius);padding:1.3rem 1.5rem;margin:1.6rem 0}
+.cs-verify p{margin:0;color:var(--muted);flex:1;min-width:220px}
+.cs-verify p b{color:var(--ink)}
+.ah{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:1.4rem}
+.ah section{padding:1.5rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.ah section.wide{grid-column:1/-1}
+.ah h3{font-size:1.02rem;margin-bottom:.6rem}
+.ah h3 .letter{font-family:"JetBrains Mono",monospace;color:var(--accent);margin-right:.5rem}
+.ah p,.ah li{color:var(--muted);font-size:.96rem}
+.ah p{margin:0 0 .7rem}.ah p:last-child{margin-bottom:0}
+.ah ul{margin:0;padding-left:1.15rem;display:grid;gap:.35rem}
+.ah code,.cs-card code,details.fw code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--bg2);border:1px solid var(--line);padding:.08rem .35rem;border-radius:6px;word-break:break-word}
+.cs-code{background:#0d0d14;color:#e8e9f5;border-radius:14px;padding:1rem 1.15rem;font-family:"JetBrains Mono",monospace;font-size:.84rem;line-height:1.65;white-space:pre-wrap;word-break:break-word;margin:.8rem 0 0}
+.cs-code .file{display:block;color:#8a8fb3;font-size:.76rem;margin-bottom:.45rem}
+.cs-pager{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:2.2rem}
+.cs-pager a{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.4rem;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);min-height:44px}
+.cs-pager a:hover{border-color:var(--accent)}
+.cs-pager small{display:block;color:var(--faint);font-weight:800;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem}
+.cs-pager .next{text-align:right}
+details.fw{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:0 1.5rem;margin-bottom:.9rem}
+details.fw summary{cursor:pointer;font-weight:800;padding:1.15rem 0;min-height:44px}
+details.fw summary:hover{color:var(--accent)}
+details.fw dl{margin:0 0 1rem;display:grid;gap:.55rem}
+details.fw dt{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+details.fw dd{margin:0;color:var(--muted)}
+details.fw dd b{color:var(--ink)}
+.fw-copy{margin:0 0 1.3rem}
+.steps-ol{margin:0;padding-left:1.3rem;display:grid;gap:.6rem;color:var(--muted)}
+.steps-ol b{color:var(--ink)}
+[hidden]{display:none!important}
+@media (max-width:760px){.cs-grid,.ah,.cs-pager{grid-template-columns:1fr}.cs-card:first-child{grid-column:auto}.cs-hero{padding:3rem 0 2rem}}
+/* Documentation (/documentation) */
+.doc-grid{display:grid;grid-template-columns:1fr;gap:1.2rem}
+.doc-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(1.5rem,3vw,2.1rem);box-shadow:var(--shadow)}
+.doc-top{display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap}
+.doc-top h3{font-size:1.42rem;flex:1;min-width:220px}
+.doc-status{font-size:.76rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.38rem .75rem;border-radius:999px;background:var(--amber-soft);color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);white-space:normal}
+.doc-status.ready{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 35%,transparent)}
+.doc-card>p{color:var(--muted);margin:.85rem 0 0;max-width:78ch}
+.doc-cols{display:grid;grid-template-columns:1.15fr .85fr;gap:1.4rem;margin-top:1.5rem;align-items:start}
+.doc-cols h4{margin:0 0 .65rem;font-size:.78rem;font-family:"JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.flow span{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:.5rem .75rem;font-weight:700;font-size:.88rem}
+.flow i{font-style:normal;color:var(--accent);font-weight:800}
+.doc-level{color:var(--muted);margin:0;font-size:.96rem}
+.doc-level b{color:var(--ink)}
+.doc-links{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem;padding-top:1.3rem;border-top:1px solid var(--line)}
+.doc-note{color:var(--muted);font-size:.92rem;margin:1rem 0 0}
+.doc-note b{color:var(--ink)}
+.checklist.pending li::before{content:"○";color:var(--amber)}
+.pr-links{display:flex;flex-wrap:wrap;gap:.6rem}
+.pr-links a{font-family:"JetBrains Mono",monospace;font-size:.86rem;font-weight:700;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:.65rem .95rem;color:var(--ink)}
+.pr-links a:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:760px){.doc-cols{grid-template-columns:1fr}.doc-top h3{min-width:0}}
+/* CI/CD Engineering (/cicd) */
+.code.wrap{white-space:pre-wrap;word-break:break-word;overflow-x:visible}
+.pipe{display:grid;gap:.7rem;margin-top:1.2rem}
+.pipe-row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;box-shadow:var(--shadow)}
+.pipe-row .wf{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.86rem;color:var(--accent);margin-right:.35rem}
+.pipe-row span.step-chip{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:.34rem .65rem;font-weight:700;font-size:.85rem}
+.pipe-row i{font-style:normal;color:var(--accent);font-weight:800}
+.pipe-row.manual{border-style:dashed}
+.wf-card h3{font-family:"JetBrains Mono",monospace;font-size:1.05rem}
+.wf-card .doc-status{margin-bottom:.9rem;display:inline-block}
+.checklist.pending li{align-items:flex-start}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.9em;word-break:break-word}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+@media (max-width:900px){
+  .stats{grid-template-columns:1fr 1fr}
+  .grid3,.steps{grid-template-columns:1fr 1fr}
+  .sf,.os-band .inner,.contact-grid{grid-template-columns:1fr}
+  .brand-sub{display:none}
+}
+@media (max-width:620px){
+  section{padding:3rem 0}
+  .hero{padding:3rem 0 2.6rem}
+  .grid3,.grid2,.tech-groups,.proj-grid,.steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr;gap:.7rem}
+  .stat{padding:1.05rem}
+  .stat .num{font-size:1.7rem}
+  .nav{gap:.5rem}
+  .navlinks{order:3;width:100%;flex-wrap:wrap}
+  .navlinks a{white-space:nowrap;padding:.58rem .68rem;font-size:.88rem}
+  .cta-row .btn{flex:1 1 42%;justify-content:center;text-align:center}
+  .cta-row .btn.accent{flex-basis:100%}
+  .os-big .n{font-size:3.4rem}
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .dlg-body,.dlg-head{padding-left:1.2rem;padding-right:1.2rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#accueil" data-nav="accueil" aria-label="Sophonie Sapeya Kanedja — accueil">
+      <span class="mono-badge" aria-hidden="true">SK</span>
+      <span class="brand-text"><b>Sophonie Sapeya Kanedja</b><span class="brand-sub">Développeur web · Salesforce DevOps</span></span>
+    </a>
+    <nav class="navlinks" aria-label="Navigation principale">
+      <a href="#accueil" data-nav="accueil">Accueil</a>
+      <a href="#apropos" data-nav="apropos">À propos</a>
+      <a href="#projets" data-nav="projets">Projets</a>
+      <a href="#opensource" data-nav="opensource">Open Source</a>
+      <a href="#case-studies" data-nav="case-studies">Case Studies</a>
+      <a href="#documentation" data-nav="documentation">Documentation</a>
+      <a href="#qualite" data-nav="qualite">Qualité &amp; tests</a>
+      <a href="#cicd" data-nav="cicd">CI/CD</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Basculer le mode sombre">🌙</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= ACCUEIL ================= -->
+<div class="page" id="page-accueil">
+  <div class="hero">
+    <div class="wrap">
+      <span class="avail"><i aria-hidden="true"></i>Disponible immédiatement · Télétravail depuis Ottawa</span>
+      <h1>Je conçois et développe des expériences web <span class="grad">modernes, performantes et évolutives.</span></h1>
+      <p class="sub">Développeur web spécialisé en React, Next.js et TypeScript, je participe à la conception d’applications web et à l’amélioration de projets collaboratifs Open Source — avec une expertise Salesforce DevOps : Flow, LWC, Apex et CI/CD.</p>
+      <p class="who">Sophonie Sapeya Kanedja <span>· Salesforce DevOps Engineer · Ottawa, Canada · Bilingue FR / EN</span></p>
+      <div class="cta-row">
+        <a class="btn accent" href="#projets" data-nav="projets">Découvrir mes projets →</a>
+        <a class="btn" href="https://github.com/sapeyasapeya-create" target="_blank" rel="noopener">Voir mon GitHub ↗</a>
+        <a class="btn" href="#contact" data-nav="contact">Me contacter</a>
+      </div>
+      <div class="stats" role="list" aria-label="Chiffres clés">
+        <div class="stat" role="listitem"><div class="num"><span data-count="33">0</span></div><p>Pull Requests fusionnées sur GitHub (au 20 déc. 2026)</p></div>
+        <div class="stat" role="listitem"><div class="num">20<em>+</em></div><p>dépôts Open Source auxquels j’ai contribué</p></div>
+        <div class="stat" role="listitem"><div class="num">FR<em>/</em>EN</div><p>bilingue français – anglais, à l’écrit comme en réunion</p></div>
+        <div class="stat" role="listitem"><div class="num">200<em> $</em></div><p>TJM Free-Work : 200 $US / jour, télétravail</p></div>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="expertise-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Expertise</p>
+        <h2 id="expertise-h">Trois terrains, une même exigence : du code relu, testé, livré.</h2>
+        <p>Mon profil relie le développement web moderne, l’écosystème Salesforce et les pratiques DevOps qui rendent les livraisons fiables.</p>
+      </div>
+      <div class="grid3">
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+          <h3>Développement web</h3>
+          <p>Applications React et interfaces typées en TypeScript, APIs Node.js, logique métier en Python et Java. Un code lisible, maintenable et pensé pour évoluer.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">Java</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.97A6 6 0 0 0 6.2 8.6 4.8 4.8 0 0 0 6.5 19Z"/></svg></div>
+          <h3>Salesforce DevOps</h3>
+          <p>Automatisation Salesforce Flow, composants Lightning Web Components, Apex testé et déploiements SFDX versionnés — de la demande métier à la mise en production.</p>
+          <div class="tags"><span class="tag">Salesforce Flow</span><span class="tag">LWC</span><span class="tag">Apex</span><span class="tag">SFDX</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 9v6M18 11c0 4-6 3-9 5"/></svg></div>
+          <h3>CI/CD &amp; collaboration</h3>
+          <p>Pipelines GitHub Actions, revues de code rigoureuses et contributions Open Source fusionnées dans des dépôts tiers : je sais travailler dans le code des autres.</p>
+          <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">CI/CD</span><span class="tag">Code review</span><span class="tag">Git</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="os-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="os-band reveal">
+        <div class="inner">
+          <div>
+            <p class="kicker" style="color:#8fb0ff">Contributions Open Source</p>
+            <h2 id="os-h">33 Pull Requests fusionnées, vérifiables sur GitHub.</h2>
+            <p>Ce chiffre désigne 33 contributions acceptées et fusionnées dans des projets collaboratifs — pas 33 projets indépendants. Chaque Pull Request a passé la revue de mainteneurs tiers avant d’être intégrée : c’est une preuve publique et vérifiable de rigueur technique.</p>
+            <a class="btn" href="#opensource" data-nav="opensource">Voir mes contributions →</a>
+            <p class="note">Contribution bénévole, au 20 décembre 2026. Aucun point Drips gagné à ce jour ; une PR Drips (mimir #1262) est en cours de revue.</p>
+          </div>
+          <div class="os-big" aria-label="33 Pull Requests fusionnées">
+            <div class="n"><span data-count="33">0</span></div>
+            <p>Pull Requests fusionnées</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tech-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Technologies</p>
+        <h2 id="tech-h">Ma boîte à outils principale</h2>
+      </div>
+      <div class="tech-groups">
+        <div class="tech-group reveal"><h3>Langages</h3><div class="pills"><span class="pill hot">TypeScript</span><span class="pill hot">JavaScript</span><span class="pill">Python</span><span class="pill">Java</span><span class="pill">Apex</span></div></div>
+        <div class="tech-group reveal"><h3>Web &amp; backend</h3><div class="pills"><span class="pill hot">React</span><span class="pill">Next.js</span><span class="pill hot">Node.js</span><span class="pill">APIs REST</span></div></div>
+        <div class="tech-group reveal"><h3>Salesforce</h3><div class="pills"><span class="pill hot">Salesforce Flow</span><span class="pill hot">Lightning Web Components</span><span class="pill">Apex</span><span class="pill">SFDX</span></div></div>
+        <div class="tech-group reveal"><h3>DevOps &amp; qualité</h3><div class="pills"><span class="pill hot">GitHub Actions</span><span class="pill hot">CI/CD</span><span class="pill">Git</span><span class="pill hot">Vitest</span><span class="pill hot">Playwright</span><span class="pill">React Testing Library</span><span class="pill">Revue de code</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sf-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="sf">
+        <div class="reveal">
+          <p class="kicker">Projet sélectionné</p>
+          <h2 id="sf-h">ServiceFlow — automatiser le routage et les SLA dans Salesforce</h2>
+          <p style="color:var(--muted);margin:1rem 0 0">Démo personnelle construite pour démontrer une chaîne Salesforce DevOps complète : routage des demandes par Flow, alertes SLA, tableau de bord LWC, nettoyage de données, tests Apex et déploiement GitHub Actions / SFDX avec rollback.</p>
+          <ul class="checklist">
+            <li><span><b>Routage automatique</b> des demandes selon des règles métier Salesforce Flow</span></li>
+            <li><span><b>Alertes SLA</b> avant échéance, visibles dans un dashboard LWC</span></li>
+            <li><span><b>Livraison maîtrisée</b> : CI GitHub Actions, tests Apex, procédure de rollback</span></li>
+          </ul>
+          <div class="cta-row">
+            <button class="btn primary" type="button" data-open="dlg-serviceflow">Lire la fiche détaillée</button>
+            <a class="btn" href="#projets" data-nav="projets">Tous les projets</a>
+          </div>
+        </div>
+        <div class="mock reveal" role="img" aria-label="Aperçu schématique du tableau de bord ServiceFlow, données fictives de démonstration">
+          <div class="mock-bar"><i></i><i></i><i></i><span>serviceflow · dashboard LWC</span></div>
+          <div class="mock-body">
+            <span class="demo-tag">Démo · données fictives</span>
+            <h4>Demandes de service</h4>
+            <div class="kpis">
+              <div class="kpi"><b>128</b><span>Routées auto.</span></div>
+              <div class="kpi"><b>96 %</b><span>SLA respectés</span></div>
+              <div class="kpi"><b>4</b><span>Alertes actives</span></div>
+            </div>
+            <div class="ticket"><span class="dot" style="background:var(--green)"></span><b>Accès VPN — équipe ventes</b><span class="sla ok">SLA OK</span><span>Flow → IT</span></div>
+            <div class="ticket"><span class="dot" style="background:var(--amber)"></span><b>Facturation — doublon client</b><span class="sla warn">SLA &lt; 2 h</span><span>Flow → Finance</span></div>
+            <div class="ticket"><span class="dot" style="background:var(--green)"></span><b>Onboarding nouvel employé</b><span class="sla ok">SLA OK</span><span>Flow → RH</span></div>
+            <div class="ticket"><span class="dot" style="background:var(--accent)"></span><b>Nettoyage données — lot 42</b><span class="sla ok">Terminé</span><span>Batch Apex</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="process-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Méthode</p>
+        <h2 id="process-h">Comment je travaille</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="no">01</span><h3>Comprendre avant de coder</h3><p>Clarifier le besoin métier, les contraintes et les critères d’acceptation — en français ou en anglais.</p></div>
+        <div class="step reveal"><span class="no">02</span><h3>Petites livraisons relues</h3><p>Des Pull Requests ciblées, décrites et testées, faciles à relire et à fusionner en confiance.</p></div>
+        <div class="step reveal"><span class="no">03</span><h3>Automatiser la qualité</h3><p>CI/CD GitHub Actions, tests automatisés et vérifications à chaque changement, pas seulement avant la livraison.</p></div>
+        <div class="step reveal"><span class="no">04</span><h3>Livrer avec un filet</h3><p>Déploiements versionnés (SFDX), documentation et procédure de rollback prête avant la mise en production.</p></div>
+      </div>
+      <div class="card reveal" style="margin-top:1.2rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <h3>Disponible immédiatement</h3>
+          <p>Télétravail depuis Ottawa · TJM Free-Work 200 $US/jour · missions web, Salesforce et DevOps.</p>
+        </div>
+        <a class="btn accent" href="#contact" data-nav="contact">Discuter d’une mission →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= À PROPOS ================= -->
+<div class="page" id="page-apropos">
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">À propos</p>
+        <h2>Ingénieur développement d’applications web, orienté Salesforce DevOps.</h2>
+        <p>Basé à Ottawa et bilingue français–anglais, je construis des applications web modernes et j’automatise les processus Salesforce avec les mêmes standards : code relu, testé et déployé proprement.</p>
+      </div>
+      <div class="grid2" style="align-items:start">
+        <div class="prose">
+          <h3 style="margin-bottom:.8rem">Mon parcours</h3>
+          <p>Mon parcours s’est construit autour du développement d’applications web — <b>React, TypeScript, Node.js</b>, mais aussi <b>Python et Java</b> — avant de s’étendre à l’écosystème <b>Salesforce</b> : automatisation Flow, composants LWC, Apex et déploiements SFDX pilotés par GitHub Actions.</p>
+          <p>En parallèle, je contribue bénévolement à des projets <b>Open Source</b> : <b>33 Pull Requests fusionnées</b> au 20 décembre 2026, dans plus de vingt dépôts. Travailler dans le code d’équipes tierces, répondre à leurs revues et voir ses changements fusionnés est, à mes yeux, l’une des meilleures écoles de rigueur.</p>
+          <h3 style="margin:1.6rem 0 .8rem">Ma vision du développement web</h3>
+          <p>Une bonne application n’est pas seulement fonctionnelle le jour de la livraison : elle doit rester <b>lisible, testable et évolutive</b> des mois plus tard, par d’autres développeurs. Je privilégie donc le typage strict, les petites livraisons relues, l’automatisation des vérifications et une documentation qui dit le « pourquoi », pas seulement le « comment ».</p>
+          <h3 style="margin:1.6rem 0 .8rem">Mes objectifs professionnels</h3>
+          <p>À court terme : décrocher des missions freelance web et Salesforce où la qualité de livraison compte autant que la vitesse. À moyen terme : consolider mon expertise Salesforce par la certification — je prépare actuellement <b>Salesforce Administrator</b>, puis <b>Platform Developer I</b> — et continuer à faire grandir mon historique de contributions Open Source.</p>
+        </div>
+        <div style="display:grid;gap:1.1rem">
+          <article class="card">
+            <h3>Domaines d’expertise</h3>
+            <div class="tags" style="margin-top:.9rem">
+              <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">Java</span><span class="tag">Salesforce Flow</span><span class="tag">LWC</span><span class="tag">Apex</span><span class="tag">SFDX</span><span class="tag">GitHub Actions</span><span class="tag">CI/CD</span>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Ma manière de travailler</h3>
+            <ul class="checklist">
+              <li><span>Communication claire et régulière, <b>en français ou en anglais</b></span></li>
+              <li><span>Pull Requests petites, décrites et <b>testées avant revue</b></span></li>
+              <li><span>CI/CD systématique : <b>aucun déploiement « à la main »</b> sans filet</span></li>
+              <li><span>Transparence sur l’avancement, les blocages et les limites</span></li>
+            </ul>
+          </article>
+          <div class="honest">
+            <h3>Transparence certifications</h3>
+            <p>Je ne revendique <b>aucune certification Salesforce</b> à ce jour. Je suis <b>Trailhead Explorer</b> et je prépare la certification Administrator, puis Platform Developer I. Ce que je mets en avant ici — code, contributions fusionnées, démo ServiceFlow — est vérifiable dès aujourd’hui.</p>
+          </div>
+          <article class="card">
+            <h3>En résumé</h3>
+            <ul class="checklist">
+              <li><span><b>Basé à Ottawa</b>, télétravail</span></li>
+              <li><span><b>Disponible immédiatement</b> · TJM 200 $US/jour (Free-Work)</span></li>
+              <li><span><b>33 PR fusionnées</b> en Open Source bénévole</span></li>
+            </ul>
+            <div class="cta-row" style="margin-top:1.3rem">
+              <a class="btn primary small" href="#contact" data-nav="contact">Me contacter</a>
+              <a class="btn small" href="https://www.linkedin.com/in/sophonie-sapeya-kanedja-5459361a9/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PROJETS ================= -->
+<div class="page" id="page-projets">
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Projets</p>
+        <h2>Des projets réels, présentés sans enjolivement.</h2>
+        <p>Chaque fiche distingue clairement ce qui est une démo personnelle, une contribution Open Source ou un emplacement d’exemple à remplacer par un futur projet client.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrer les projets par technologie">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">Tous</button>
+        <button class="filter" type="button" data-filter="react" aria-pressed="false">React</button>
+        <button class="filter" type="button" data-filter="nextjs" aria-pressed="false">Next.js</button>
+        <button class="filter" type="button" data-filter="typescript" aria-pressed="false">TypeScript</button>
+        <button class="filter" type="button" data-filter="fullstack" aria-pressed="false">Full-Stack</button>
+        <button class="filter" type="button" data-filter="opensource" aria-pressed="false">Open Source</button>
+        <button class="filter" type="button" data-filter="salesforce" aria-pressed="false">Salesforce</button>
+      </div>
+      <div class="proj-grid" id="projGrid">
+        <article class="proj" data-cats="fullstack salesforce typescript">
+          <div class="proj-visual sf-v"><span class="badge">Démo personnelle</span><span class="big">ServiceFlow</span><span class="cap">salesforce · flow · lwc · sfdx</span></div>
+          <div class="proj-body">
+            <h3>ServiceFlow</h3>
+            <p>Chaîne Salesforce DevOps complète sur données fictives : routage des demandes par Flow, alertes SLA, dashboard LWC, nettoyage de données, tests Apex et déploiement GitHub Actions / SFDX avec rollback.</p>
+            <div class="tags"><span class="tag">Salesforce Flow</span><span class="tag">LWC</span><span class="tag">Apex</span><span class="tag">GitHub Actions</span><span class="tag">SFDX</span></div>
+            <div class="proj-actions">
+              <button class="btn primary small" type="button" data-open="dlg-serviceflow">Fiche détaillée</button>
+              <a class="btn small" href="https://github.com/sapeyasapeya-create" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="proj" data-cats="opensource typescript react">
+          <div class="proj-visual os-v"><span class="badge">Open Source</span><span class="big">33 PR</span><span class="cap">pull requests fusionnées · github</span></div>
+          <div class="proj-body">
+            <h3>Contributions Open Source</h3>
+            <p>33 Pull Requests fusionnées dans plus de vingt dépôts collaboratifs (DeskcommCRM, aiowapy, FactReel, SELLABLE, TinyBench.Tools…) : corrections, fonctionnalités et améliorations relues par les mainteneurs.</p>
+            <div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Python</span><span class="tag">CI/CD</span><span class="tag">Code review</span></div>
+            <div class="proj-actions">
+              <button class="btn primary small" type="button" data-open="dlg-opensource">Fiche détaillée</button>
+              <a class="btn small" href="#opensource" data-nav="opensource">Page Open Source</a>
+            </div>
+          </div>
+        </article>
+        <article class="proj" data-cats="react nextjs typescript fullstack">
+          <div class="proj-visual ph-v"><span class="badge amber">Exemple à remplacer</span><span class="big">Votre prochain projet</span><span class="cap">emplacement réservé · react / next.js</span></div>
+          <div class="proj-body">
+            <h3>Application web React / Next.js — exemple</h3>
+            <p>Emplacement clairement identifié comme exemple : il accueillera le premier projet client React / Next.js livré, avec sa problématique, son architecture et ses résultats réels. Aucun projet fictif n’est présenté comme une réalisation.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Node.js</span></div>
+            <div class="proj-actions">
+              <button class="btn primary small" type="button" data-open="dlg-exemple">Voir le format de fiche</button>
+              <a class="btn small" href="#contact" data-nav="contact">Me confier ce projet</a>
+            </div>
+          </div>
+        </article>
+        <article class="proj" data-cats="salesforce fullstack opensource">
+          <div class="proj-visual sf-v" style="background:linear-gradient(135deg,#0b3b4a,#0e5a6d 55%,#123a7a)"><span class="badge">Open Source</span><span class="big" style="font-size:2.2rem">salesforce-devops</span><span class="cap">dépôt contribué · ci/cd salesforce</span></div>
+          <div class="proj-body">
+            <h3>salesforce-devops (contribution)</h3>
+            <p>L’un des dépôts Open Source auxquels j’ai contribué, dans mon domaine de prédilection : les pratiques DevOps appliquées à Salesforce. Le détail des Pull Requests fusionnées est vérifiable sur GitHub.</p>
+            <div class="tags"><span class="tag">Salesforce</span><span class="tag">DevOps</span><span class="tag">CI/CD</span><span class="tag">SFDX</span></div>
+            <div class="proj-actions">
+              <a class="btn primary small" href="https://github.com/sapeyasapeya-create" target="_blank" rel="noopener">Vérifier sur GitHub ↗</a>
+              <a class="btn small" href="#opensource" data-nav="opensource">Toutes les contributions</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty-filter" id="emptyFilter">Aucun projet dans cette catégorie pour le moment — les fiches sont ajoutées au fil des livraisons réelles.</div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= OPEN SOURCE ================= -->
+<div class="page" id="page-opensource">
+  <section>
+    <div class="wrap">
+      <div class="os-band">
+        <div class="inner">
+          <div>
+            <p class="kicker" style="color:#8fb0ff">Contributions Open Source</p>
+            <h2>33 Pull Requests fusionnées</h2>
+            <p>Contribution bénévole à des projets collaboratifs, au 20 décembre 2026. Il s’agit de 33 changements relus et fusionnés par les mainteneurs de chaque dépôt — pas de 33 projets indépendants, et je n’en tire aucun résultat chiffré inventé : tout est vérifiable sur mon profil GitHub.</p>
+            <a class="btn" href="https://github.com/sapeyasapeya-create" target="_blank" rel="noopener">Vérifier sur GitHub ↗</a> <a class="btn" href="#case-studies" data-nav="case-studies">Lire les études de cas →</a>
+            <p class="note">Transparence : 0 point Drips gagné à ce jour. Une Pull Request Drips (mimir #1262) est actuellement en cours de revue, non fusionnée.</p>
+          </div>
+          <div class="os-big"><div class="n"><span data-count="33">0</span></div><p>PR fusionnées · 29 dépôts vérifiés</p></div>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-top:3.4rem">
+        <p class="kicker">Dépôts contribués</p>
+        <h2>Exemples de dépôts où mes PR ont été fusionnées</h2>
+        <p>Liste d’exemples connus ; l’historique complet et à jour se consulte sur GitHub.</p>
+      </div>
+      <div class="repos" aria-label="Dépôts Open Source contribués">
+        <span class="repo">DeskcommCRM</span><span class="repo">aiowapy</span><span class="repo">FactReel</span><span class="repo">SELLABLE</span><span class="repo">TinyBench.Tools</span><span class="repo">gaza-market-bot</span><span class="repo">skillbench</span><span class="repo">owlr-ai</span><span class="repo">ssd-sentinel</span><span class="repo">passerelle</span><span class="repo">salesforce-devops</span><span class="repo">setup-oras</span><span class="repo">Zentro</span><span class="repo">glowstick</span><span class="repo">Octo-frontend</span><span class="repo">critique</span><span class="repo">classical-music-themed-escape-room</span><span class="repo">codeotter</span><span class="repo">openCompliance</span><span class="repo">tpms</span><span class="repo">local-vless-mgr</span>
+      </div>
+
+      <div class="grid3" style="margin-top:2.6rem">
+        <article class="card">
+          <h3>Nature des interventions</h3>
+          <p>Corrections de bugs, ajouts de fonctionnalités et améliorations ciblées, proposés en Pull Requests petites et décrites pour faciliter la revue des mainteneurs.</p>
+        </article>
+        <article class="card">
+          <h3>Technologies concernées</h3>
+          <p>Principalement TypeScript et JavaScript (React, Node.js), Python et les outillages DevOps — GitHub Actions et intégration continue en tête.</p>
+        </article>
+        <article class="card">
+          <h3>Ce que ça prouve</h3>
+          <p>Savoir lire une base de code inconnue, respecter ses conventions, répondre aux revues et livrer un changement que des tiers acceptent de fusionner.</p>
+        </article>
+      </div>
+
+      <div class="card" style="margin-top:1.2rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <h3>Le même niveau d’exigence pour votre projet</h3>
+          <p>Revues rigoureuses, CI verte avant fusion, changements traçables : c’est ma façon de travailler, en Open Source comme en mission.</p>
+        </div>
+        <a class="btn accent" href="#contact" data-nav="contact">Me contacter →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ================= CASE STUDIES (/case-studies) ================= -->
+<div class="page" id="page-case-studies">
+  <div class="cs-hero">
+    <div class="wrap">
+      <p class="kicker">Case Studies · /case-studies</p>
+      <h1 class="cs-h1">Open Source Engineering Case Studies</h1>
+      <p class="cs-sub" lang="en">Real contributions. Technical problem-solving. Collaborative engineering.</p>
+      <p class="cs-intro">Ma démarche Open Source : intervenir dans des bases de code existantes, comprendre leurs conventions, proposer des changements ciblés et testés, puis répondre aux revues des mainteneurs jusqu’à la fusion. Les cinq études ci-dessous sont sélectionnées parmi mes <b>33 Pull Requests fusionnées</b> — contributions <b>bénévoles</b> à des projets tiers, jamais présentées comme un emploi salarié ou une mission client. Chaque étude distingue ce que j’ai personnellement écrit, les technologies réellement utilisées et les limites de validation, avec un lien de vérification GitHub direct.</p>
+      <div class="stats" role="list" aria-label="Statistiques vérifiées le 21 décembre 2026">
+        <div class="stat" role="listitem"><div class="num"><span data-count="33">0</span></div><p>Pull Requests fusionnées, vérifiées le 21 déc. 2026</p></div>
+        <div class="stat" role="listitem"><div class="num"><span data-count="29">0</span></div><p>dépôts GitHub concernés</p></div>
+        <div class="stat" role="listitem"><div class="num"><span data-count="5">0</span></div><p>études de cas publiées (FR + EN)</p></div>
+        <div class="stat" role="listitem"><div class="num">FR<em>/EN</em></div><p>versions française et anglaise de chaque étude</p></div>
+      </div>
+      <p class="note" style="margin-top:1.1rem">Technologies réellement mobilisées dans ces cinq études : TypeScript, Python, SQL, génération XML, accessibilité, i18n, tests automatisés et Salesforce CLI. La diversité n’a pas été forcée : les 33 PR sont surtout de l’i18n, de l’accessibilité, de la documentation et de petites fonctionnalités — aucune PR React/Next.js majeure n’est inventée.</p>
+    </div>
+  </div>
+
+  <section style="padding-top:1.6rem">
+    <div class="wrap">
+      <div id="csList">
+        <div class="cs-toolbar">
+          <div class="sec-head" style="margin:0">
+            <p class="kicker">Featured Case Studies</p>
+            <h2>Cinq contributions, en détail et vérifiables</h2>
+          </div>
+          <div class="lang-toggle" role="group" aria-label="Langue des études / Study language">
+            <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+        <div class="cs-grid">
+        <article class="cs-card">
+          <span class="cs-rank">Étude 01 / Case study 01</span>
+          <h3><span class="lang-fr">mutdiff — reporter JUnit XML pour l’intégration CI</span><span class="lang-en" lang="en" hidden>mutdiff — JUnit XML reporter for CI integration</span></h3>
+          <span class="cs-repo">AmerAlali/mutdiff · PR #24</span>
+          <p class="desc lang-fr">Nouveau reporter JUnit XML (<code>--format junit</code>) dans un outil de mutation testing TypeScript : mapping des mutants, échappement XML, câblage CLI et tests, validés par le mainteneur après une revue en deux temps.</p>
+          <p class="desc lang-en" lang="en" hidden>A new JUnit XML reporter (<code>--format junit</code>) for a TypeScript mutation-testing tool: mutant mapping, XML escaping, CLI wiring and tests, verified by the maintainer after a two-round review.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js CLI</span><span class="tag">XML</span><span class="tag">Tests automatisés</span></div>
+          <div class="cs-meta"><span class="merged">✓ Merged</span><span class="lang-fr"><b>Fonctionnalité</b> · fusionnée le 18 décembre 2026</span><span class="lang-en" lang="en" hidden><b>Feature</b> · merged 18 Dec 2026</span><span class="lang-fr">+150 / −4 · 5 fichiers</span><span class="lang-en" lang="en" hidden>+150 / −4 · 5 files</span></div>
+          <div class="cs-actions">
+            <a class="btn small accent" href="#case-studies/contribution-01"><span class="lang-fr">Lire l’étude détaillée →</span><span class="lang-en" lang="en" hidden>Read the case study →</span></a>
+            <a class="btn small" href="https://github.com/AmerAlali/mutdiff/pull/24" target="_blank" rel="noopener">GitHub PR #24 ↗</a>
+          </div>
+        </article>
+<article class="cs-card">
+          <span class="cs-rank">Étude 02 / Case study 02</span>
+          <h3><span class="lang-fr">FactReel — pack de langue français de bout en bout</span><span class="lang-en" lang="en" hidden>FactReel — end-to-end French language pack</span></h3>
+          <span class="cs-repo">DeadY2J/factreel · PR #21</span>
+          <p class="desc lang-fr">Le plus gros diff des 33 PR : pack français complet pour un outil Python — prompts, expansion des mois, gardes anti-rumeur et anti-appel à l’action, templates de canal et tests.</p>
+          <p class="desc lang-en" lang="en" hidden>The largest diff of the 33 PRs: a complete French pack for a Python tool — prompts, month expansion, rumour and call-to-action guards, channel templates and tests.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">i18n</span><span class="tag">TOML / JSON</span><span class="tag">pytest</span></div>
+          <div class="cs-meta"><span class="merged">✓ Merged</span><span class="lang-fr"><b>Internationalisation (i18n)</b> · fusionnée le 18 décembre 2026</span><span class="lang-en" lang="en" hidden><b>Internationalisation (i18n)</b> · merged 18 Dec 2026</span><span class="lang-fr">+279 / −13 · 12 fichiers</span><span class="lang-en" lang="en" hidden>+279 / −13 · 12 files</span></div>
+          <div class="cs-actions">
+            <a class="btn small accent" href="#case-studies/contribution-02"><span class="lang-fr">Lire l’étude détaillée →</span><span class="lang-en" lang="en" hidden>Read the case study →</span></a>
+            <a class="btn small" href="https://github.com/DeadY2J/factreel/pull/21" target="_blank" rel="noopener">GitHub PR #21 ↗</a>
+          </div>
+        </article>
+<article class="cs-card">
+          <span class="cs-rank">Étude 03 / Case study 03</span>
+          <h3><span class="lang-fr">gaza-market-bot — pagination SQL des annonces</span><span class="lang-en" lang="en" hidden>gaza-market-bot — SQL listing pagination</span></h3>
+          <span class="cs-repo">abodjmal2004/gaza-market-bot · PR #4</span>
+          <p class="desc lang-fr">Pagination côté base de données (5 annonces par page) pour un bot Telegram Python : helper SQL, état par utilisateur, boutons précédent/suivant et tests, après corrections de revue.</p>
+          <p class="desc lang-en" lang="en" hidden>Database-side pagination (5 listings per page) for a Python Telegram bot: SQL helper, per-user state, prev/next buttons and tests, after review fixes.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SQL LIMIT/OFFSET</span><span class="tag">Bot Telegram</span><span class="tag">pytest</span></div>
+          <div class="cs-meta"><span class="merged">✓ Merged</span><span class="lang-fr"><b>Fonctionnalité backend</b> · fusionnée le 20 décembre 2026</span><span class="lang-en" lang="en" hidden><b>Backend feature</b> · merged 20 Dec 2026</span><span class="lang-fr">+135 / −2 · 3 fichiers</span><span class="lang-en" lang="en" hidden>+135 / −2 · 3 files</span></div>
+          <div class="cs-actions">
+            <a class="btn small accent" href="#case-studies/contribution-03"><span class="lang-fr">Lire l’étude détaillée →</span><span class="lang-en" lang="en" hidden>Read the case study →</span></a>
+            <a class="btn small" href="https://github.com/abodjmal2004/gaza-market-bot/pull/4" target="_blank" rel="noopener">GitHub PR #4 ↗</a>
+          </div>
+        </article>
+<article class="cs-card">
+          <span class="cs-rank">Étude 04 / Case study 04</span>
+          <h3><span class="lang-fr">ssd-sentinel — résumé d’accessibilité des graphiques</span><span class="lang-en" lang="en" hidden>ssd-sentinel — chart accessibility summary</span></h3>
+          <span class="cs-repo">yuefdev/ssd-sentinel · PR #151</span>
+          <p class="desc lang-fr">Helper TypeScript pur et testé qui résume les graphiques d’historique pour les lecteurs d’écran (dernière valeur + plage), en filtrant les points null/NaN, dans une vue bilingue TR/EN.</p>
+          <p class="desc lang-en" lang="en" hidden>A pure, tested TypeScript helper summarising history charts for screen readers (latest value + range), filtering null/NaN points, in a bilingual TR/EN view.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Accessibilité</span><span class="tag">aria-label</span><span class="tag">i18n</span></div>
+          <div class="cs-meta"><span class="merged">✓ Merged</span><span class="lang-fr"><b>Accessibilité</b> · fusionnée le 19 décembre 2026</span><span class="lang-en" lang="en" hidden><b>Accessibility</b> · merged 19 Dec 2026</span><span class="lang-fr">+71 / −6 · 3 fichiers</span><span class="lang-en" lang="en" hidden>+71 / −6 · 3 files</span></div>
+          <div class="cs-actions">
+            <a class="btn small accent" href="#case-studies/contribution-04"><span class="lang-fr">Lire l’étude détaillée →</span><span class="lang-en" lang="en" hidden>Read the case study →</span></a>
+            <a class="btn small" href="https://github.com/yuefdev/ssd-sentinel/pull/151" target="_blank" rel="noopener">GitHub PR #151 ↗</a>
+          </div>
+        </article>
+<article class="cs-card">
+          <span class="cs-rank">Étude 05 / Case study 05</span>
+          <h3><span class="lang-fr">orgwright — étape Run Apex via Salesforce CLI</span><span class="lang-en" lang="en" hidden>orgwright — Run Apex step via Salesforce CLI</span></h3>
+          <span class="cs-repo">krishnakumar11oct1995-star/orgwright · PR #10</span>
+          <p class="desc lang-fr">Exécution d’Apex anonyme via <code>sf apex run</code> depuis des scénarios TypeScript générés : code passé par stdin (aucune interpolation shell), parsing JSON et erreurs explicites. Aucune certification Salesforce revendiquée.</p>
+          <p class="desc lang-en" lang="en" hidden>Anonymous Apex execution via <code>sf apex run</code> from generated TypeScript scenarios: code passed on stdin (no shell interpolation), JSON parsing and explicit errors. No Salesforce certification claimed.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Salesforce CLI</span><span class="tag">Apex anonyme</span><span class="tag">Génération de code</span></div>
+          <div class="cs-meta"><span class="merged">✓ Merged</span><span class="lang-fr"><b>Salesforce / DevOps</b> · fusionnée le 18 décembre 2026</span><span class="lang-en" lang="en" hidden><b>Salesforce / DevOps</b> · merged 18 Dec 2026</span><span class="lang-fr">+35 / −4 · 2 fichiers</span><span class="lang-en" lang="en" hidden>+35 / −4 · 2 files</span></div>
+          <div class="cs-actions">
+            <a class="btn small accent" href="#case-studies/contribution-05"><span class="lang-fr">Lire l’étude détaillée →</span><span class="lang-en" lang="en" hidden>Read the case study →</span></a>
+            <a class="btn small" href="https://github.com/krishnakumar11oct1995-star/orgwright/pull/10" target="_blank" rel="noopener">GitHub PR #10 ↗</a>
+          </div>
+        </article>
+        </div>
+
+        <div class="sec-head" style="margin-top:3.4rem">
+          <p class="kicker">Sélection</p>
+          <h2>Comment ces cinq PR ont été retenues</h2>
+          <p>Analyse des 33 PR fusionnées (titre, dates, fichiers, diff, revues) le 21 décembre 2026, puis classement selon la complexité technique réelle, l’intérêt recruteur, les technologies démontrées, les échanges avec les mainteneurs et la traçabilité. Réserves proches : aiowapy#77 (tests Python), Zentro-#213 (badge panier JS), SELLABLE#192 (accessibilité), local-vless-mgr#21 (/healthz + Docker), DeskcommCRM#6608 (i18n CRM).</p>
+        </div>
+        <div class="qa-wrap">
+          <table class="qa">
+            <thead><tr><th>Rang</th><th>PR retenue</th><th>Pourquoi</th></tr></thead>
+            <tbody>
+              <tr><td><b>1</b></td><td><a href="https://github.com/AmerAlali/mutdiff/pull/24" target="_blank" rel="noopener">mutdiff #24</a></td><td>Fonctionnalité TypeScript complète (reporter JUnit XML, CLI, types, tests), revue en deux temps puis approbation vérifiée.</td></tr>
+              <tr><td><b>2</b></td><td><a href="https://github.com/DeadY2J/factreel/pull/21" target="_blank" rel="noopener">factreel #21</a></td><td>Plus gros diff (+279/−13, 12 fichiers) : pack français Python de bout en bout, approbation élogieuse.</td></tr>
+              <tr><td><b>3</b></td><td><a href="https://github.com/abodjmal2004/gaza-market-bot/pull/4" target="_blank" rel="noopener">gaza-market-bot #4</a></td><td>Backend Python : pagination SQL, état par utilisateur, tests ; corrections de revue puis approbation après exécution locale.</td></tr>
+              <tr><td><b>4</b></td><td><a href="https://github.com/yuefdev/ssd-sentinel/pull/151" target="_blank" rel="noopener">ssd-sentinel #151</a></td><td>Accessibilité TypeScript : helper testé (null/NaN/vide), bilingue, 90/90 tests déclarés.</td></tr>
+              <tr><td><b>5</b></td><td><a href="https://github.com/krishnakumar11oct1995-star/orgwright/pull/10" target="_blank" rel="noopener">orgwright #10</a></td><td>Salesforce/DevOps : Apex anonyme via Salesforce CLI depuis TypeScript ; validation locale limitée, signalée honnêtement.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sec-head" style="margin-top:3.4rem">
+          <p class="kicker">Free-Work</p>
+          <h2>Versions courtes pour Free-Work</h2>
+          <p>Format concis, prêt à copier sur un profil recruteur. Description générale : ingénieur développement d’applications web / Salesforce DevOps, bilingue FR/EN, basé à Ottawa en télétravail ; 33 Pull Requests fusionnées dans 29 dépôts GitHub tiers (contributions open source bénévoles, vérifiables), PR relisibles, tests et transparence sur le périmètre vérifié ; disponible immédiatement, première tâche fermée et bien délimitée pour valider qualité et communication.</p>
+        </div>
+        <details class="fw" id="fw-1">
+          <summary>1. mutdiff — reporter JUnit XML pour l’intégration CI</summary>
+          <dl><div><dt>Nom du projet</dt><dd>AmerAlali/mutdiff (mutation testing, TypeScript)</dd></div><div><dt>Contexte</dt><dd>Contribution open source bénévole, issue #15</dd></div><div><dt>Mission réalisée</dt><dd>Nouveau reporter JUnit XML pour intégration CI, câblage CLI <code>--format junit</code>, tests mapping/échappement</dd></div><div><dt>Technologies</dt><dd>TypeScript, Node.js, XML, tests automatisés</dd></div><div><dt>Contribution personnelle</dt><dd>Module <code>formatJunitReport</code>, type <code>OutputFormat</code>, exclusion des annotations GitHub, tests</dd></div><div><dt>Résultat vérifiable</dt><dd>PR fusionnée le 18/12/2026 après revue en deux temps ; le mainteneur a vérifié typecheck, build et 12 suites de tests</dd></div><div><dt>Lien GitHub</dt><dd><a href="https://github.com/AmerAlali/mutdiff/pull/24" target="_blank" rel="noopener">https://github.com/AmerAlali/mutdiff/pull/24</a></dd></div></dl>
+          <button class="btn small fw-copy" type="button" data-copy="fw-1">Copier cette version courte</button>
+        </details>
+<details class="fw" id="fw-2">
+          <summary>2. FactReel — pack de langue français de bout en bout</summary>
+          <dl><div><dt>Nom du projet</dt><dd>DeadY2J/factreel (Python)</dd></div><div><dt>Contexte</dt><dd>Contribution open source bénévole, issue #2</dd></div><div><dt>Mission réalisée</dt><dd>Pack français complet : prompts, expansion des mois, gardes CTA/rumeur, templates, voix par défaut</dd></div><div><dt>Technologies</dt><dd>Python, i18n, TOML/JSON, pytest</dd></div><div><dt>Contribution personnelle</dt><dd>Entrée <code>fr</code>, cas limites linguistiques (« Mars » planète), templates et tests (12 fichiers, +279/−13)</dd></div><div><dt>Résultat vérifiable</dt><dd>PR fusionnée le 18/12/2026, approbation du mainteneur</dd></div><div><dt>Lien GitHub</dt><dd><a href="https://github.com/DeadY2J/factreel/pull/21" target="_blank" rel="noopener">https://github.com/DeadY2J/factreel/pull/21</a></dd></div></dl>
+          <button class="btn small fw-copy" type="button" data-copy="fw-2">Copier cette version courte</button>
+        </details>
+<details class="fw" id="fw-3">
+          <summary>3. gaza-market-bot — pagination SQL des annonces</summary>
+          <dl><div><dt>Nom du projet</dt><dd>abodjmal2004/gaza-market-bot (bot Telegram, Python)</dd></div><div><dt>Contexte</dt><dd>Contribution open source bénévole, issue #1</dd></div><div><dt>Mission réalisée</dt><dd>Pagination 5 annonces/page, navigation précédent/suivant, détail par bouton</dd></div><div><dt>Technologies</dt><dd>Python, SQL LIMIT/OFFSET, handlers Telegram, pytest, ruff</dd></div><div><dt>Contribution personnelle</dt><dd>Helper DB paginé, état par utilisateur, échappement HTML, tests</dd></div><div><dt>Résultat vérifiable</dt><dd>PR fusionnée le 20/12/2026 après corrections de revue et vérification locale du mainteneur</dd></div><div><dt>Lien GitHub</dt><dd><a href="https://github.com/abodjmal2004/gaza-market-bot/pull/4" target="_blank" rel="noopener">https://github.com/abodjmal2004/gaza-market-bot/pull/4</a></dd></div></dl>
+          <button class="btn small fw-copy" type="button" data-copy="fw-3">Copier cette version courte</button>
+        </details>
+<details class="fw" id="fw-4">
+          <summary>4. ssd-sentinel — résumé d’accessibilité des graphiques</summary>
+          <dl><div><dt>Nom du projet</dt><dd>yuefdev/ssd-sentinel (TypeScript bilingue)</dd></div><div><dt>Contexte</dt><dd>Contribution open source bénévole, issue #134</dd></div><div><dt>Mission réalisée</dt><dd>Résumé vocal des graphiques d’historique (dernière valeur + plage) pour lecteurs d’écran</dd></div><div><dt>Technologies</dt><dd>TypeScript, aria-label, i18n, tests unitaires</dd></div><div><dt>Contribution personnelle</dt><dd>Helper pur <code>chartSummary</code> filtrant null/NaN, branchement vue History, tests des cas limites</dd></div><div><dt>Résultat vérifiable</dt><dd>PR fusionnée le 19/12/2026 ; 90/90 tests déclarés dans la PR</dd></div><div><dt>Lien GitHub</dt><dd><a href="https://github.com/yuefdev/ssd-sentinel/pull/151" target="_blank" rel="noopener">https://github.com/yuefdev/ssd-sentinel/pull/151</a></dd></div></dl>
+          <button class="btn small fw-copy" type="button" data-copy="fw-4">Copier cette version courte</button>
+        </details>
+<details class="fw" id="fw-5">
+          <summary>5. orgwright — étape Run Apex via Salesforce CLI</summary>
+          <dl><div><dt>Nom du projet</dt><dd>krishnakumar11oct1995-star/orgwright (générateur de specs Salesforce, TypeScript)</dd></div><div><dt>Contexte</dt><dd>Contribution open source bénévole, issue #4</dd></div><div><dt>Mission réalisée</dt><dd>Exécution d’Apex anonyme via Salesforce CLI depuis les scénarios générés</dd></div><div><dt>Technologies</dt><dd>TypeScript, Salesforce CLI <code>sf apex run</code>, génération de code</dd></div><div><dt>Contribution personnelle</dt><dd>Méthode <code>runApex</code> (stdin, timeout, parsing JSON, erreurs explicites), émission de code, détection d’import</dd></div><div><dt>Résultat vérifiable</dt><dd>PR fusionnée le 18/12/2026 ; limite signalée : non exécuté dans une org réelle dans l’environnement de contribution</dd></div><div><dt>Lien GitHub</dt><dd><a href="https://github.com/krishnakumar11oct1995-star/orgwright/pull/10" target="_blank" rel="noopener">https://github.com/krishnakumar11oct1995-star/orgwright/pull/10</a></dd></div></dl>
+          <button class="btn small fw-copy" type="button" data-copy="fw-5">Copier cette version courte</button>
+        </details>
+
+        <div class="grid2" style="margin-top:2.6rem;align-items:start">
+          <article class="card">
+            <h3>Ajouter une nouvelle étude</h3>
+            <ol class="steps-ol">
+              <li><b>Vérifier la PR sur GitHub</b> : auteur, statut <b>merged</b> (pas seulement fermée), dates, fichiers, revue. Ne jamais inventer.</li>
+              <li>Copier le fichier Markdown de la dernière étude vers le prochain numéro libre, avec sa version <b>.en.md</b>.</li>
+              <li>Remplir les sections <b>A à H</b> : projet, problématique, analyse, contribution personnelle, approche, technologies réellement utilisées, validation, « What this contribution demonstrates ».</li>
+              <li>Extraits de code courts et vérifiés dans le diff, avec nom de fichier et lien PR ; signaler toute information indisponible.</li>
+              <li>Ajouter la version courte Free-Work, mettre à jour les compteurs seulement après revérification GitHub, puis ajouter la carte ici et tester affichage et liens.</li>
+            </ol>
+            <div class="cta-row" style="margin-top:1.3rem">
+              <a class="btn accent" href="assets/case-studies.zip" download>Télécharger les études (.zip : analyse, FR/EN, Free-Work)</a>
+            </div>
+          </article>
+          <div class="honest">
+            <h3>Transparence</h3>
+            <p>Ces contributions sont bénévoles et open source : ni emploi salarié, ni mission client, et les projets tiers ne sont pas les miens. Aucune certification Salesforce n’est revendiquée. Quand une validation n’a pas pu être effectuée (org réelle, tests locaux), l’étude le dit explicitement. Le compteur de 33 PR a été vérifié sur GitHub le 21 décembre 2026 pour le compte sapeyasapeya-create.</p>
+            <div class="cta-row" style="margin-top:1.2rem">
+              <a class="btn" href="https://github.com/sapeyasapeya-create" target="_blank" rel="noopener">Profil GitHub ↗</a>
+              <a class="btn" href="#contact" data-nav="contact">Me contacter →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="csDetails">
+      <article class="cs-detail" id="detail-contribution-01" aria-labelledby="h-contribution-01">
+        <a class="cs-back" href="#case-studies">← <span class="lang-fr">Toutes les études de cas</span><span class="lang-en" lang="en" hidden>All case studies</span></a>
+        <p class="kicker">Case study 01 · AmerAlali/mutdiff · PR #24</p>
+        <h2 id="h-contribution-01" tabindex="-1"><span class="lang-fr">mutdiff — reporter JUnit XML pour l’intégration CI</span><span class="lang-en" lang="en" hidden>mutdiff — JUnit XML reporter for CI integration</span></h2>
+        <div class="cs-meta"><span class="merged">✓ Merged</span><span class="lang-fr"><b>Fonctionnalité</b> · fusionnée le 18 décembre 2026 · +150 / −4 · 5 fichiers</span><span class="lang-en" lang="en" hidden><b>Feature</b> · merged 18 Dec 2026 · +150 / −4 · 5 files</span></div>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js CLI</span><span class="tag">XML</span><span class="tag">Tests automatisés</span></div>
+        <div class="cs-verify">
+          <p class="lang-fr"><b>GitHub Verification</b> — vérifiez cette contribution directement dans la Pull Request originale : diff, revue et statut de fusion.</p>
+          <p class="lang-en" lang="en" hidden><b>GitHub Verification</b> — verify this contribution directly in the original Pull Request: diff, review and merge status.</p>
+          <a class="btn accent" href="https://github.com/AmerAlali/mutdiff/pull/24" target="_blank" rel="noopener">GitHub Verification — PR #24 ↗</a>
+        </div>
+        <div class="ah lang-fr"><section><h3><span class="letter">A.</span>Présentation du projet</h3><p><b>AmerAlali/mutdiff</b>, outil de mutation testing en TypeScript. PR #24 « feat(reporters): add JUnit XML reporter (--format junit) », créée le 17 et fusionnée le 18 décembre 2026 (+150/−4, 5 fichiers). Contribution open source bénévole, issue #15.</p></section>
+<section><h3><span class="letter">B.</span>Problématique technique</h3><p>Les rapports existants (terminal, JSON, Markdown, SARIF) ne s’intégraient pas aux reporters de test CI qui consomment du JUnit XML. Il fallait émettre un XML valide, avec des compteurs corrects, sans polluer stdout avec les annotations GitHub.</p></section>
+<section><h3><span class="letter">C.</span>Analyse technique</h3><p>Fichiers : <code>src/reporters/junit.ts</code> (nouveau), <code>src/cli.ts</code>, <code>src/types.ts</code>, <code>src/index.ts</code>, <code>test/junit.test.ts</code>. Mapping : un testcase par mutant ; SURVIVED → <code>&lt;failure&gt;</code>, ERROR/TIMEOUT → <code>&lt;error&gt;</code>, SKIPPED → <code>&lt;skipped/&gt;</code>, KILLED → passant ; échappement XML ; compteurs tests/failures/errors/skipped sur testsuites/testsuite.</p></section>
+<section><h3><span class="letter">D.</span>Ma contribution personnelle</h3><p>Nouveau module <code>formatJunitReport</code>, câblage CLI <code>--junit</code> et <code>--format junit</code>, ajout de <code>junit</code> au type <code>OutputFormat</code>, exclusion des annotations GitHub pour ce format, tests du mapping et de l’échappement dans <code>test/junit.test.ts</code>.</p><pre class="cs-code"><span class="file">src/cli.ts — extrait vérifié du diff</span>} else if (options.format === &quot;junit&quot;) {
+  console.log(formatJunitReport(report));
+}</pre></section>
+<section><h3><span class="letter">E.</span>Approche et résolution</h3><p>Suivre le pattern des reporters existants, isoler le formatage dans un module dédié, typer le nouveau format, tester mapping et échappement. Revue en deux temps : le mainteneur a demandé des corrections, puis approuvé.</p></section>
+<section><h3><span class="letter">F.</span>Technologies et compétences démontrées</h3><p>Réellement utilisées : TypeScript, CLI Node.js, génération XML, échappement, tests automatisés, Git/GitHub. Présentes dans le dépôt mais non revendiquées : les autres reporters (SARIF, Markdown).</p></section>
+<section><h3><span class="letter">G.</span>Validation et résultat</h3><p>Fusionnée le 18 décembre 2026. Approbation du mainteneur : « Looks great — verified typecheck, build, and all 12 test suites locally. Merging now ». La PR indiquait honnêtement que les tests n’avaient pas été lancés localement par l’auteur (édition web) et reposaient sur la CI et la vérification du mainteneur.</p></section>
+<section class="wide"><h3><span class="letter">H.</span>What this contribution demonstrates</h3><ul><li>Implémenter une fonctionnalité complète dans une base TypeScript existante</li><li>Respecter les patterns d’architecture du projet</li><li>Écrire des tests ciblés sur mapping et échappement</li><li>Répondre à une revue exigeante jusqu’à approbation</li></ul></section></div>
+        <div class="ah lang-en" lang="en" hidden><section><h3><span class="letter">A.</span>Project</h3><p><b>AmerAlali/mutdiff</b>, a TypeScript mutation-testing tool. PR #24, merged 18 Dec 2026 (+150/−4, 5 files). Volunteer open-source contribution, issue #15.</p></section>
+<section><h3><span class="letter">B.</span>Problem</h3><p>Existing reports did not integrate with CI test reporters consuming JUnit XML; stdout had to stay pure XML.</p></section>
+<section><h3><span class="letter">C.</span>Technical analysis</h3><p>New <code>src/reporters/junit.ts</code> (<code>formatJunitReport</code>), CLI wiring in <code>src/cli.ts</code>, <code>junit</code> added to <code>OutputFormat</code> in <code>src/types.ts</code>, tests in <code>test/junit.test.ts</code>. One testcase per mutant; SURVIVED as failure, ERROR/TIMEOUT as error, SKIPPED as skipped, KILLED passing; XML escaping and counters.</p></section>
+<section><h3><span class="letter">D.</span>My contribution</h3><p>The new reporter module, <code>--junit</code> / <code>--format junit</code> flags, type update, GitHub-annotation exclusion for this format, and mapping/escaping tests.</p><pre class="cs-code"><span class="file">src/cli.ts — verified diff excerpt</span>} else if (options.format === &quot;junit&quot;) {
+  console.log(formatJunitReport(report));
+}</pre></section>
+<section><h3><span class="letter">E.</span>Approach</h3><p>Follow existing reporter patterns, isolate formatting, type the format, test edge cases. The maintainer requested changes first, then approved.</p></section>
+<section><h3><span class="letter">F.</span>Technologies actually used</h3><p>TypeScript, Node.js CLI, XML generation/escaping, automated tests, Git/GitHub.</p></section>
+<section><h3><span class="letter">G.</span>Validation and result</h3><p>Merged 18 Dec 2026. Maintainer: “verified typecheck, build, and all 12 test suites locally.” The PR honestly noted tests were not run locally by the author (web edit).</p></section>
+<section class="wide"><h3><span class="letter">H.</span>What this contribution demonstrates</h3><ul><li>Shipping a complete feature in an existing TypeScript codebase</li><li>Respecting project patterns</li><li>Targeted tests on mapping and escaping</li><li>Iterating through review to approval</li></ul></section></div>
+        <nav class="cs-pager" aria-label="Navigation entre études"><span></span><a class="next" href="#case-studies/contribution-02"><small><span class="lang-fr">Étude suivante</span><span class="lang-en" lang="en" hidden>Next study</span> →</small><b>DeadY2J/factreel #21</b></a></nav>
+      </article>
+<article class="cs-detail" id="detail-contribution-02" aria-labelledby="h-contribution-02">
+        <a class="cs-back" href="#case-studies">← <span class="lang-fr">Toutes les études de cas</span><span class="lang-en" lang="en" hidden>All case studies</span></a>
+        <p class="kicker">Case study 02 · DeadY2J/factreel · PR #21</p>
+        <h2 id="h-contribution-02" tabindex="-1"><span class="lang-fr">FactReel — pack de langue français de bout en bout</span><span class="lang-en" lang="en" hidden>FactReel — end-to-end French language pack</span></h2>
+        <div class="cs-meta"><span class="merged">✓ Merged</span><span class="lang-fr"><b>Internationalisation (i18n)</b> · fusionnée le 18 décembre 2026 · +279 / −13 · 12 fichiers</span><span class="lang-en" lang="en" hidden><b>Internationalisation (i18n)</b> · merged 18 Dec 2026 · +279 / −13 · 12 files</span></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">i18n</span><span class="tag">TOML / JSON</span><span class="tag">pytest</span></div>
+        <div class="cs-verify">
+          <p class="lang-fr"><b>GitHub Verification</b> — vérifiez cette contribution directement dans la Pull Request originale : diff, revue et statut de fusion.</p>
+          <p class="lang-en" lang="en" hidden><b>GitHub Verification</b> — verify this contribution directly in the original Pull Request: diff, review and merge status.</p>
+          <a class="btn accent" href="https://github.com/DeadY2J/factreel/pull/21" target="_blank" rel="noopener">GitHub Verification — PR #21 ↗</a>
+        </div>
+        <div class="ah lang-fr"><section><h3><span class="letter">A.</span>Présentation du projet</h3><p><b>DeadY2J/factreel</b>, outil Python de génération de vidéos de faits. PR #21 « Add French language pack », fusionnée le 18 décembre 2026 (+279/−13, 12 fichiers). Contribution bénévole, issue #2.</p></section>
+<section><h3><span class="letter">B.</span>Problématique technique</h3><p>Le produit supportait l’espagnol et l’anglais, pas le français. Ajouter une langue ne se limite pas à traduire : prompts de script/vérification, expansion des mois abrégés, gardes anti-appel à l’action et anti-rumeur, voix par défaut, templates de canal.</p></section>
+<section><h3><span class="letter">C.</span>Analyse technique</h3><p>Fichiers : <code>src/factreel/lang.py</code>, <code>src/factreel/cli.py</code>, templates <code>src/factreel/templates/fr/</code> (channel.toml, facts.json, queue.txt, crédits musique), <code>tests/conftest.py</code>, <code>tests/test_media.py</code>, <code>tests/test_script.py</code>, CHANGELOG. Points fins : « Mars » planète non expansé, formes non accentuées acceptées, prompts image conservés en anglais (JSON seulement), voix <code>fr-FR-HenriNeural</code>, Whisper <code>fr</code>.</p></section>
+<section><h3><span class="letter">D.</span>Ma contribution personnelle</h3><p>Entrée <code>fr</code> dans <code>LANGS</code> avec prompts français, expansion des mois (janv. à déc.), gardes CTA (<code>abonne-toi</code>, <code>suis-moi</code>) et rumeur (<code>selon des rumeurs</code>, <code>non confirmé</code>), messages CLI français, templates complets et tests associés.</p><pre class="cs-code"><span class="file">src/factreel/cli.py — extrait vérifié du diff</span>created = {&quot;es&quot;: &quot;Canal creado en&quot;, &quot;fr&quot;: &quot;Chaîne créée dans&quot;, &quot;en&quot;: &quot;Channel created in&quot;}</pre></section>
+<section><h3><span class="letter">E.</span>Approche et résolution</h3><p>Suivre la structure du pack espagnol existant, traiter les cas limites linguistiques explicitement, couvrir par tests. Approbation du mainteneur avec commentaire élogieux sur les prompts, l’expansion des mois, les gardes et les templates.</p></section>
+<section><h3><span class="letter">F.</span>Technologies et compétences démontrées</h3><p>Réellement utilisées : Python, i18n/localisation, templating TOML/JSON, tests pytest, rédaction technique FR. Non revendiquées : la génération vidéo/media du produit.</p></section>
+<section><h3><span class="letter">G.</span>Validation et résultat</h3><p>Fusionnée le 18 décembre 2026, revue APPROVED du mainteneur. Aucun résultat d’usage ou de déploiement au-delà de la fusion n’est revendiqué.</p></section>
+<section class="wide"><h3><span class="letter">H.</span>What this contribution demonstrates</h3><ul><li>Livrer une fonctionnalité d’internationalisation de bout en bout</li><li>Gérer les cas limites linguistiques réels</li><li>S’aligner sur l’architecture existante d’un projet tiers</li><li>Documenter via CHANGELOG et templates</li></ul></section></div>
+        <div class="ah lang-en" lang="en" hidden><section><h3><span class="letter">A.</span>Project</h3><p><b>DeadY2J/factreel</b>, a Python fact-video tool. PR #21, merged 18 Dec 2026 (+279/−13, 12 files). Volunteer contribution, issue #2.</p></section>
+<section><h3><span class="letter">B.</span>Problem</h3><p>French was unsupported; adding a language meant prompts, month expansion, CTA/rumour guards, default voice and channel templates, not just translation.</p></section>
+<section><h3><span class="letter">C.</span>Technical analysis</h3><p><code>src/factreel/lang.py</code>, <code>cli.py</code>, <code>templates/fr/</code> (TOML/JSON), tests. Edge cases: capitalised “Mars” (planet) not expanded, unaccented forms accepted, image prompts kept in English, <code>fr-FR-HenriNeural</code> voice, Whisper <code>fr</code>.</p></section>
+<section><h3><span class="letter">D.</span>My contribution</h3><p>The <code>fr</code> entry in <code>LANGS</code>, French prompts, month expansion, CTA/rumour guards, French CLI messages, full templates and tests.</p><pre class="cs-code"><span class="file">src/factreel/cli.py — verified diff excerpt</span>created = {&quot;es&quot;: &quot;Canal creado en&quot;, &quot;fr&quot;: &quot;Chaîne créée dans&quot;, &quot;en&quot;: &quot;Channel created in&quot;}</pre></section>
+<section><h3><span class="letter">E.</span>Approach</h3><p>Mirror the existing Spanish pack structure; handle linguistic edge cases explicitly; cover with tests.</p></section>
+<section><h3><span class="letter">F.</span>Technologies actually used</h3><p>Python, i18n, TOML/JSON templating, pytest, French technical writing.</p></section>
+<section><h3><span class="letter">G.</span>Validation and result</h3><p>Merged 18 Dec 2026 with maintainer approval praising prompts, month expansion, guards and templates. No usage/deployment claim beyond the merge.</p></section>
+<section class="wide"><h3><span class="letter">H.</span>What this contribution demonstrates</h3><ul><li>End-to-end internationalisation</li><li>Real linguistic edge cases</li><li>Aligning with a third-party architecture</li><li>Changelog and template documentation</li></ul></section></div>
+        <nav class="cs-pager" aria-label="Navigation entre études"><a href="#case-studies/contribution-01"><small>← <span class="lang-fr">Étude précédente</span><span class="lang-en" lang="en" hidden>Previous study</span></small><b>AmerAlali/mutdiff #24</b></a><a class="next" href="#case-studies/contribution-03"><small><span class="lang-fr">Étude suivante</span><span class="lang-en" lang="en" hidden>Next study</span> →</small><b>abodjmal2004/gaza-market-bot #4</b></a></nav>
+      </article>
+<article class="cs-detail" id="detail-contribution-03" aria-labelledby="h-contribution-03">
+        <a class="cs-back" href="#case-studies">← <span class="lang-fr">Toutes les études de cas</span><span class="lang-en" lang="en" hidden>All case studies</span></a>
+        <p class="kicker">Case study 03 · abodjmal2004/gaza-market-bot · PR #4</p>
+        <h2 id="h-contribution-03" tabindex="-1"><span class="lang-fr">gaza-market-bot — pagination SQL des annonces</span><span class="lang-en" lang="en" hidden>gaza-market-bot — SQL listing pagination</span></h2>
+        <div class="cs-meta"><span class="merged">✓ Merged</span><span class="lang-fr"><b>Fonctionnalité backend</b> · fusionnée le 20 décembre 2026 · +135 / −2 · 3 fichiers</span><span class="lang-en" lang="en" hidden><b>Backend feature</b> · merged 20 Dec 2026 · +135 / −2 · 3 files</span></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">SQL LIMIT/OFFSET</span><span class="tag">Bot Telegram</span><span class="tag">pytest</span></div>
+        <div class="cs-verify">
+          <p class="lang-fr"><b>GitHub Verification</b> — vérifiez cette contribution directement dans la Pull Request originale : diff, revue et statut de fusion.</p>
+          <p class="lang-en" lang="en" hidden><b>GitHub Verification</b> — verify this contribution directly in the original Pull Request: diff, review and merge status.</p>
+          <a class="btn accent" href="https://github.com/abodjmal2004/gaza-market-bot/pull/4" target="_blank" rel="noopener">GitHub Verification — PR #4 ↗</a>
+        </div>
+        <div class="ah lang-fr"><section><h3><span class="letter">A.</span>Présentation du projet</h3><p><b>abodjmal2004/gaza-market-bot</b>, bot Telegram Python de petites annonces. PR #4 « feat: paginate listings 5 per page », fusionnée le 20 décembre 2026 (+135/−2, 3 fichiers). Contribution bénévole, issue #1.</p></section>
+<section><h3><span class="letter">B.</span>Problématique technique</h3><p>Parcourir une catégorie affichait les annonces sans pagination. Il fallait limiter à 5 par page, indiquer la page, naviguer précédent/suivant et ouvrir le détail, sans casser l’état de navigation par utilisateur.</p></section>
+<section><h3><span class="letter">C.</span>Analyse technique</h3><p>Fichiers : <code>gaza_market_bot/app.py</code>, <code>gaza_market_bot/db.py</code>, <code>tests/test_pagination.py</code>. Nouvel helper SQL <code>db.get_active_listings_page(category_id, page, page_size)</code> retournant <code>(listings, total)</code> avec LIMIT/OFFSET ; état par utilisateur dans <code>context.user_data["browse"]</code>, réinitialisé à la resélection de catégorie ; texte dynamique échappé via <code>esc()</code> avant rendu HTML.</p></section>
+<section><h3><span class="letter">D.</span>Ma contribution personnelle</h3><p>Constante <code>PAGE_SIZE = 5</code>, handler <code>show_page</code>, callbacks <code>browse_page:prev/next</code> et <code>browse_item:&lt;id&gt;</code>, helper DB paginé, tests de pagination.</p><pre class="cs-code"><span class="file">gaza_market_bot/app.py — extrait vérifié du diff</span>items, total = db.get_active_listings_page(browse.get(&quot;cid&quot;), page=page, page_size=PAGE_SIZE)
+pages = max(1, (total + PAGE_SIZE - 1) // PAGE_SIZE)</pre></section>
+<section><h3><span class="letter">E.</span>Approche et résolution</h3><p>Pagination côté base plutôt que côté affichage, bornage de page si le total diminue, échappement systématique. Revue : le mainteneur a demandé deux corrections (enregistrement des handlers dans <code>main()</code>, ligne E702), puis approuvé après exécution locale (ruff propre, pytest).</p></section>
+<section><h3><span class="letter">F.</span>Technologies et compétences démontrées</h3><p>Réellement utilisées : Python, SQL (LIMIT/OFFSET), API bot Telegram (handlers/callbacks), gestion d’état par utilisateur, tests pytest, ruff. Non revendiquées : hébergement ou exploitation du bot.</p></section>
+<section><h3><span class="letter">G.</span>Validation et résultat</h3><p>Fusionnée le 20 décembre 2026 après corrections de revue et vérification locale par le mainteneur. Aucun chiffre d’utilisateurs revendiqué.</p></section>
+<section class="wide"><h3><span class="letter">H.</span>What this contribution demonstrates</h3><ul><li>Concevoir une pagination backend propre et testée</li><li>Gérer l’état conversationnel par utilisateur</li><li>Sécuriser le rendu (échappement HTML)</li><li>Intégrer les retours de revue jusqu’à approbation</li></ul></section></div>
+        <div class="ah lang-en" lang="en" hidden><section><h3><span class="letter">A.</span>Project</h3><p><b>abodjmal2004/gaza-market-bot</b>, a Python Telegram classifieds bot. PR #4, merged 20 Dec 2026 (+135/−2, 3 files). Volunteer contribution, issue #1.</p></section>
+<section><h3><span class="letter">B.</span>Problem</h3><p>Category browsing had no pagination; it needed 5 per page, a page indicator, prev/next navigation and a detail view without breaking per-user state.</p></section>
+<section><h3><span class="letter">C.</span>Technical analysis</h3><p><code>app.py</code>, <code>db.py</code>, <code>tests/test_pagination.py</code>. SQL helper <code>get_active_listings_page</code> with LIMIT/OFFSET returning <code>(listings, total)</code>; per-user state in <code>context.user_data["browse"]</code>; dynamic text escaped with <code>esc()</code>.</p></section>
+<section><h3><span class="letter">D.</span>My contribution</h3><p><code>PAGE_SIZE = 5</code>, <code>show_page</code> handler, prev/next and item callbacks, paginated DB helper, pagination tests.</p><pre class="cs-code"><span class="file">gaza_market_bot/app.py — verified diff excerpt</span>items, total = db.get_active_listings_page(browse.get(&quot;cid&quot;), page=page, page_size=PAGE_SIZE)
+pages = max(1, (total + PAGE_SIZE - 1) // PAGE_SIZE)</pre></section>
+<section><h3><span class="letter">E.</span>Approach</h3><p>Database-side pagination, page clamping, systematic escaping. The maintainer requested two fixes, then approved after a local ruff/pytest run.</p></section>
+<section><h3><span class="letter">F.</span>Technologies actually used</h3><p>Python, SQL, Telegram bot handlers/callbacks, per-user state, pytest, ruff.</p></section>
+<section><h3><span class="letter">G.</span>Validation and result</h3><p>Merged 20 Dec 2026 after review fixes and the maintainer’s local verification. No user metrics claimed.</p></section>
+<section class="wide"><h3><span class="letter">H.</span>What this contribution demonstrates</h3><ul><li>Clean, tested backend pagination</li><li>Conversational state management</li><li>Safe HTML rendering</li><li>Iterating through review to approval</li></ul></section></div>
+        <nav class="cs-pager" aria-label="Navigation entre études"><a href="#case-studies/contribution-02"><small>← <span class="lang-fr">Étude précédente</span><span class="lang-en" lang="en" hidden>Previous study</span></small><b>DeadY2J/factreel #21</b></a><a class="next" href="#case-studies/contribution-04"><small><span class="lang-fr">Étude suivante</span><span class="lang-en" lang="en" hidden>Next study</span> →</small><b>yuefdev/ssd-sentinel #151</b></a></nav>
+      </article>
+<article class="cs-detail" id="detail-contribution-04" aria-labelledby="h-contribution-04">
+        <a class="cs-back" href="#case-studies">← <span class="lang-fr">Toutes les études de cas</span><span class="lang-en" lang="en" hidden>All case studies</span></a>
+        <p class="kicker">Case study 04 · yuefdev/ssd-sentinel · PR #151</p>
+        <h2 id="h-contribution-04" tabindex="-1"><span class="lang-fr">ssd-sentinel — résumé d’accessibilité des graphiques</span><span class="lang-en" lang="en" hidden>ssd-sentinel — chart accessibility summary</span></h2>
+        <div class="cs-meta"><span class="merged">✓ Merged</span><span class="lang-fr"><b>Accessibilité</b> · fusionnée le 19 décembre 2026 · +71 / −6 · 3 fichiers</span><span class="lang-en" lang="en" hidden><b>Accessibility</b> · merged 19 Dec 2026 · +71 / −6 · 3 files</span></div>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Accessibilité</span><span class="tag">aria-label</span><span class="tag">i18n</span></div>
+        <div class="cs-verify">
+          <p class="lang-fr"><b>GitHub Verification</b> — vérifiez cette contribution directement dans la Pull Request originale : diff, revue et statut de fusion.</p>
+          <p class="lang-en" lang="en" hidden><b>GitHub Verification</b> — verify this contribution directly in the original Pull Request: diff, review and merge status.</p>
+          <a class="btn accent" href="https://github.com/yuefdev/ssd-sentinel/pull/151" target="_blank" rel="noopener">GitHub Verification — PR #151 ↗</a>
+        </div>
+        <div class="ah lang-fr"><section><h3><span class="letter">A.</span>Présentation du projet</h3><p><b>yuefdev/ssd-sentinel</b>, application de surveillance de disques, vues TypeScript bilingues TR/EN. PR #151 « a11y(history): give History charts a screen-reader summary », fusionnée le 19 décembre 2026 (+71/−6, 3 fichiers). Contribution bénévole, issue #134.</p></section>
+<section><h3><span class="letter">B.</span>Problématique technique</h3><p>Les graphiques d’historique n’annonçaient que leur nom aux lecteurs d’écran : aucune valeur. Il fallait résumer dernière valeur et plage, ignorer les points manquants/non finis, et ne rien annoncer quand il n’y a aucune donnée.</p></section>
+<section><h3><span class="letter">C.</span>Analyse technique</h3><p>Fichiers : <code>src/views/helpers.ts</code>, <code>src/views/history.ts</code>, <code>tests/views.test.ts</code>. Nouveau helper <code>chartSummary(points, unit, lang)</code> filtrant null/NaN, formatage localisé existant, libellés bilingues via <code>L()</code>, résumé ajouté à l’<code>aria-label</code> du SVG ; sans résumé, l’ancien libellé est conservé.</p></section>
+<section><h3><span class="letter">D.</span>Ma contribution personnelle</h3><p>Helper <code>chartSummary</code>, paramètre <code>summary</code> de <code>chart()</code>, branchement dans la vue History, tests : point unique, trous null/NaN, tout manquant, vide, pourcentages, turc, assertions sur l’<code>aria-label</code> rendu.</p><pre class="cs-code"><span class="file">src/views/helpers.ts — extrait vérifié du diff</span>const values = points.filter(
+  (v): v is number =&gt; v !== null &amp;&amp; Number.isFinite(v),
+);
+if (!values.length) return &quot;&quot;;</pre></section>
+<section><h3><span class="letter">E.</span>Approche et résolution</h3><p>Fonction pure testable plutôt que logique dans le rendu, réutilisation du formateur localisé et du système bilingue existants. La PR déclare 90/90 tests avant soumission et signale honnêtement les vérifications non lancées (cargo/build/site, changement UI seulement).</p></section>
+<section><h3><span class="letter">F.</span>Technologies et compétences démontrées</h3><p>Réellement utilisées : TypeScript, accessibilité (aria-label, lecteurs d’écran), i18n, tests unitaires. Non revendiquées : Rust/Tauri du dépôt.</p></section>
+<section><h3><span class="letter">G.</span>Validation et résultat</h3><p>Fusionnée le 19 décembre 2026. Aucune revue formelle récupérée via l’API ; la fusion elle-même est la validation disponible. Exemple d’annonce : « Temperature history. Latest 41°C. Range 38–41°C. »</p></section>
+<section class="wide"><h3><span class="letter">H.</span>What this contribution demonstrates</h3><ul><li>Accessibilité concrète, pas décorative</li><li>Fonctions pures et cas limites testés</li><li>Respect des conventions i18n du projet</li><li>Transparence sur le périmètre de vérification</li></ul></section></div>
+        <div class="ah lang-en" lang="en" hidden><section><h3><span class="letter">A.</span>Project</h3><p><b>yuefdev/ssd-sentinel</b>, a disk-monitoring app with bilingual TypeScript views. PR #151, merged 19 Dec 2026 (+71/−6, 3 files). Volunteer contribution, issue #134.</p></section>
+<section><h3><span class="letter">B.</span>Problem</h3><p>History charts announced only their names to screen readers, with no values.</p></section>
+<section><h3><span class="letter">C.</span>Technical analysis</h3><p><code>src/views/helpers.ts</code>, <code>history.ts</code>, <code>tests/views.test.ts</code>. New <code>chartSummary</code> helper filtering null/non-finite points, localized formatting, bilingual labels via <code>L()</code>, summary appended to the SVG <code>aria-label</code>.</p></section>
+<section><h3><span class="letter">D.</span>My contribution</h3><p>The helper, the <code>summary</code> parameter on <code>chart()</code>, History wiring, and tests (single point, null/NaN gaps, all-missing, empty, percent, Turkish, rendered aria-label).</p><pre class="cs-code"><span class="file">src/views/helpers.ts — verified diff excerpt</span>const values = points.filter(
+  (v): v is number =&gt; v !== null &amp;&amp; Number.isFinite(v),
+);
+if (!values.length) return &quot;&quot;;</pre></section>
+<section><h3><span class="letter">E.</span>Approach</h3><p>Pure testable function, reuse of the existing formatter and i18n system. The PR declared 90/90 tests and honestly listed checks not run.</p></section>
+<section><h3><span class="letter">F.</span>Technologies actually used</h3><p>TypeScript, accessibility (aria-label), i18n, unit tests. The repo’s Rust/Tauri is not claimed.</p></section>
+<section><h3><span class="letter">G.</span>Validation and result</h3><p>Merged 19 Dec 2026; no formal review retrieved via the API — the merge is the available validation.</p></section>
+<section class="wide"><h3><span class="letter">H.</span>What this contribution demonstrates</h3><ul><li>Concrete accessibility</li><li>Pure functions with tested edge cases</li><li>Project i18n conventions</li><li>Transparent verification scope</li></ul></section></div>
+        <nav class="cs-pager" aria-label="Navigation entre études"><a href="#case-studies/contribution-03"><small>← <span class="lang-fr">Étude précédente</span><span class="lang-en" lang="en" hidden>Previous study</span></small><b>abodjmal2004/gaza-market-bot #4</b></a><a class="next" href="#case-studies/contribution-05"><small><span class="lang-fr">Étude suivante</span><span class="lang-en" lang="en" hidden>Next study</span> →</small><b>krishnakumar11oct1995-star/orgwright #10</b></a></nav>
+      </article>
+<article class="cs-detail" id="detail-contribution-05" aria-labelledby="h-contribution-05">
+        <a class="cs-back" href="#case-studies">← <span class="lang-fr">Toutes les études de cas</span><span class="lang-en" lang="en" hidden>All case studies</span></a>
+        <p class="kicker">Case study 05 · krishnakumar11oct1995-star/orgwright · PR #10</p>
+        <h2 id="h-contribution-05" tabindex="-1"><span class="lang-fr">orgwright — étape Run Apex via Salesforce CLI</span><span class="lang-en" lang="en" hidden>orgwright — Run Apex step via Salesforce CLI</span></h2>
+        <div class="cs-meta"><span class="merged">✓ Merged</span><span class="lang-fr"><b>Salesforce / DevOps</b> · fusionnée le 18 décembre 2026 · +35 / −4 · 2 fichiers</span><span class="lang-en" lang="en" hidden><b>Salesforce / DevOps</b> · merged 18 Dec 2026 · +35 / −4 · 2 files</span></div>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Salesforce CLI</span><span class="tag">Apex anonyme</span><span class="tag">Génération de code</span></div>
+        <div class="cs-verify">
+          <p class="lang-fr"><b>GitHub Verification</b> — vérifiez cette contribution directement dans la Pull Request originale : diff, revue et statut de fusion.</p>
+          <p class="lang-en" lang="en" hidden><b>GitHub Verification</b> — verify this contribution directly in the original Pull Request: diff, review and merge status.</p>
+          <a class="btn accent" href="https://github.com/krishnakumar11oct1995-star/orgwright/pull/10" target="_blank" rel="noopener">GitHub Verification — PR #10 ↗</a>
+        </div>
+        <div class="ah lang-fr"><section><h3><span class="letter">A.</span>Présentation du projet</h3><p><b>krishnakumar11oct1995-star/orgwright</b>, génération de specs de test Salesforce en TypeScript. PR #10 « feat: implement the Run Apex step », fusionnée le 18 décembre 2026 (+35/−4, 2 fichiers). Contribution bénévole, issue #4.</p></section>
+<section><h3><span class="letter">B.</span>Problématique technique</h3><p>L’étape « Run Apex » des scénarios générait un <code>throw new Error('not supported yet')</code> au lieu d’exécuter le code Apex anonyme dans l’org cible.</p></section>
+<section><h3><span class="letter">C.</span>Analyse technique</h3><p>Fichiers : <code>utils/salesforce-api.ts</code>, <code>orgwright/packages/codegen/src/stepEmitter.ts</code>. <code>SalesforceApi.runApex(code)</code> exécute <code>sf apex run --target-org &lt;alias&gt; --json</code> avec le code sur stdin (aucune interpolation shell), retourne les debug logs, lève avec le message de compilation/exception en cas d’échec. L’émetteur génère <code>await SalesforceApi.runApex(...)</code> et <code>stepsUseApi</code> reconnaît <code>run_apex</code> pour inclure l’import.</p></section>
+<section><h3><span class="letter">D.</span>Ma contribution personnelle</h3><p>Méthode <code>runApex</code> complète (validation code non vide, timeout 120 s, parsing JSON, gestion d’erreurs compile/exception), émission de code pour l’étape, détection d’import.</p><pre class="cs-code"><span class="file">utils/salesforce-api.ts — extrait vérifié du diff</span>raw = execFileSync(&#x27;sf&#x27;, [&#x27;apex&#x27;, &#x27;run&#x27;, &#x27;--target-org&#x27;, this.alias(), &#x27;--json&#x27;], {
+  input: code, encoding: &#x27;utf-8&#x27;, timeout: 120000,
+});</pre></section>
+<section><h3><span class="letter">E.</span>Approche et résolution</h3><p>Passer le code par stdin plutôt que par interpolation shell (sécurité), parser la sortie JSON de la CLI, remonter des erreurs explicites. Limite signalée dans la PR : non exécuté localement faute d’org Salesforce / CLI <code>sf</code> dans l’environnement.</p></section>
+<section><h3><span class="letter">F.</span>Technologies et compétences démontrées</h3><p>Réellement utilisées : TypeScript, Salesforce CLI (<code>sf apex run</code>), Apex anonyme (côté exécution), génération de code, gestion d’erreurs. Non revendiquées : certification Salesforce (aucune), administration d’org client.</p></section>
+<section><h3><span class="letter">G.</span>Validation et résultat</h3><p>Fusionnée le 18 décembre 2026. Aucune revue formelle récupérée via l’API ; validation d’exécution réelle dans une org : information indisponible, non revendiquée.</p></section>
+<section class="wide"><h3><span class="letter">H.</span>What this contribution demonstrates</h3><ul><li>Intégration Salesforce/DevOps concrète via CLI</li><li>Sécurité d’exécution (stdin, pas d’interpolation shell)</li><li>Génération de code alignée sur l’architecture existante</li><li>Transparence sur les limites de validation</li></ul></section></div>
+        <div class="ah lang-en" lang="en" hidden><section><h3><span class="letter">A.</span>Project</h3><p><b>krishnakumar11oct1995-star/orgwright</b>, a TypeScript Salesforce test-spec generator. PR #10, merged 18 Dec 2026 (+35/−4, 2 files). Volunteer contribution, issue #4.</p></section>
+<section><h3><span class="letter">B.</span>Problem</h3><p>The “Run Apex” step emitted a not-supported error instead of executing anonymous Apex in the target org.</p></section>
+<section><h3><span class="letter">C.</span>Technical analysis</h3><p><code>utils/salesforce-api.ts</code>, <code>stepEmitter.ts</code>. <code>SalesforceApi.runApex(code)</code> runs <code>sf apex run --target-org &lt;alias&gt; --json</code> with code on stdin (no shell interpolation), returns debug logs, throws compile/exception messages. The emitter generates the await call; <code>stepsUseApi</code> includes <code>run_apex</code> for the import.</p></section>
+<section><h3><span class="letter">D.</span>My contribution</h3><p>The full <code>runApex</code> method (non-empty validation, 120s timeout, JSON parsing, error handling), code emission, import detection.</p><pre class="cs-code"><span class="file">utils/salesforce-api.ts — verified diff excerpt</span>raw = execFileSync(&#x27;sf&#x27;, [&#x27;apex&#x27;, &#x27;run&#x27;, &#x27;--target-org&#x27;, this.alias(), &#x27;--json&#x27;], {
+  input: code, encoding: &#x27;utf-8&#x27;, timeout: 120000,
+});</pre></section>
+<section><h3><span class="letter">E.</span>Approach</h3><p>Stdin over shell interpolation for safety; explicit errors. The PR honestly noted it was not run locally (no Salesforce org / <code>sf</code> CLI available).</p></section>
+<section><h3><span class="letter">F.</span>Technologies actually used</h3><p>TypeScript, Salesforce CLI, anonymous Apex execution, code generation, error handling. No Salesforce certification claimed.</p></section>
+<section><h3><span class="letter">G.</span>Validation and result</h3><p>Merged 18 Dec 2026; no formal review retrieved via the API; real-org execution validation unavailable and not claimed.</p></section>
+<section class="wide"><h3><span class="letter">H.</span>What this contribution demonstrates</h3><ul><li>Concrete Salesforce/DevOps CLI integration</li><li>Safe process execution</li><li>Code generation aligned with the existing architecture</li><li>Transparent validation limits</li></ul></section></div>
+        <nav class="cs-pager" aria-label="Navigation entre études"><a href="#case-studies/contribution-04"><small>← <span class="lang-fr">Étude précédente</span><span class="lang-en" lang="en" hidden>Previous study</span></small><b>yuefdev/ssd-sentinel #151</b></a></nav>
+      </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= DOCUMENTATION (/documentation) ================= -->
+<div class="page" id="page-documentation">
+  <div class="cs-hero">
+    <div class="wrap">
+      <p class="kicker">Documentation · /documentation</p>
+      <h1 class="cs-h1">Technical Documentation &amp; Engineering</h1>
+      <p class="cs-sub">Des README qui permettent de comprendre, installer et vérifier — sans badge fictif ni licence inventée.</p>
+      <p class="cs-intro">Audit documentaire réalisé le <b>21 décembre 2026, en lecture seule</b> : mon compte GitHub compte <b>76 dépôts publics, tous des forks, et 0 dépôt original</b> ; le profil public est encore vide. Les README, tests et workflows présents dans ces forks appartiennent aux projets amont — je ne me les attribue pas et je ne modifie pas la documentation de dépôts tiers sans autorisation. <b>Aucun push n’a été fait.</b> Les trois priorités ci-dessous sont donc présentées honnêtement comme <b>préparées et à publier</b>, pas comme des dépôts déjà existants.</p>
+      <div class="stats" role="list" aria-label="Constat de l'audit documentaire du 21 décembre 2026">
+        <div class="stat" role="listitem"><div class="num"><span data-count="76">0</span></div><p>dépôts publics, tous des forks de projets tiers</p></div>
+        <div class="stat" role="listitem"><div class="num"><span data-count="0">0</span></div><p>dépôt original personnel à ce jour</p></div>
+        <div class="stat" role="listitem"><div class="num"><span data-count="33">0</span></div><p>Pull Requests fusionnées sur 29 dépôts tiers, vérifiées</p></div>
+        <div class="stat" role="listitem"><div class="num"><span data-count="3">0</span></div><p>priorités documentées, préparées et à publier</p></div>
+      </div>
+      <p class="note" style="margin-top:1.1rem">Aucun score de qualité documentaire n’est affiché : le niveau de chaque projet est décrit en mots, avec ce qui est prêt, ce qui manque et ce qui reste à confirmer avant publication.</p>
+      <div class="cta-row">
+        <a class="btn accent" href="assets/documentation-github.zip" download>Télécharger le pack documentaire (.zip)</a>
+        <a class="btn" href="https://github.com/sapeyasapeya-create" target="_blank" rel="noopener">Profil GitHub ↗</a>
+        <a class="btn" href="#case-studies" data-nav="case-studies">Études de cas →</a>
+      </div>
+    </div>
+  </div>
+
+  <section style="padding-top:1.6rem" aria-labelledby="doc-audit-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Audit</p>
+        <h2 id="doc-audit-h">Ce que l’audit a trouvé, par catégorie</h2>
+        <p>Regroupement par catégorie plutôt que 76 lignes de forks : aucun n’est un projet personnel documentable.</p>
+      </div>
+      <div class="qa-wrap">
+        <table class="qa">
+          <thead><tr><th>Dépôt / catégorie</th><th>Constat</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><b>Profil GitHub</b></td><td>Public vide : ni nom, bio, lieu, site, ni README de profil. Le positionnement est invisible.</td><td><b>Priorité 1</b> — publier le README de profil préparé.</td></tr>
+            <tr><td><b>Forks des 5 études de cas</b></td><td>Documentation des projets amont, non attribuable.</td><td>Documenter mes contributions ici et dans les études de cas, avec liens PR.</td></tr>
+            <tr><td><b>Forks i18n / accessibilité / docs</b></td><td>Majorité des 33 PR ; signal de volume plus que de profondeur.</td><td>Ne pas épingler ; citer la technologie réellement utilisée dans chaque PR.</td></tr>
+            <tr><td><b>Forks DevOps / CI</b></td><td>Documentation amont ; contributions alignées avec mon positionnement.</td><td>Valoriser via les études de cas, sans modifier les dépôts tiers.</td></tr>
+            <tr><td><b>Autres forks sans PR fusionnée</b></td><td>Bruit dans la vitrine ; certains sans description.</td><td>Laisser ou archiver ; ne pas les présenter comme des projets.</td></tr>
+            <tr><td><b>Portfolio premium</b></td><td>Site construit et testé, mais pas encore de dépôt public ni de CI publique.</td><td><b>Priorité 2</b> — publier avec le README préparé.</td></tr>
+            <tr><td><b>ServiceFlow</b></td><td>Esquisse de démo ; pas encore construit dans une org, aucune capture.</td><td><b>Priorité 3</b> — construire, vérifier, puis publier.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" style="margin-top:3.4rem">
+        <p class="kicker">Projets documentés</p>
+        <h2>Les trois priorités à publier</h2>
+        <p>Pour chaque projet : description, technologies réelles, aperçu d’architecture, niveau de documentation en toutes lettres, et les liens qui existent réellement aujourd’hui. Quand un lien GitHub ou une démonstration n’existe pas encore, c’est écrit — pas remplacé par un lien inventé.</p>
+      </div>
+      <div class="doc-grid">
+
+        <article class="doc-card">
+          <div class="doc-top">
+            <h3>1. README de profil GitHub</h3>
+            <span class="doc-status">Préparé — à publier</span>
+          </div>
+          <p>La vitrine qui manque : positionnement Salesforce DevOps / TypeScript / Python, Ottawa, bilingue FR/EN, les 33 PR fusionnées avec les cinq études de cas liées, le focus actuel (ServiceFlow en démo, parcours de certification sans certification revendiquée) et les contacts. Coût faible, effet immédiat pour un recruteur qui ouvre le profil.</p>
+          <div class="tags"><span class="tag">Markdown</span><span class="tag">GitHub Profile README</span><span class="tag">EN</span></div>
+          <div class="doc-cols">
+            <div>
+              <h4>Aperçu architecture</h4>
+              <div class="flow" aria-label="Structure du README de profil"><span>Positionnement</span><i>→</i><span>Preuves : 33 PR liées</span><i>→</i><span>5 études de cas</span><i>→</i><span>Focus actuel</span><i>→</i><span>Contact</span></div>
+              <p class="doc-note">Dépôt cible : <b>sapeyasapeya-create/sapeyasapeya-create</b> — il n’existe pas encore, donc aucun lien de README GitHub n’est affiché. Le brouillon complet (<b>profile-README.md</b>) est dans le pack téléchargeable.</p>
+            </div>
+            <div>
+              <h4>Niveau de documentation</h4>
+              <p class="doc-level"><b>README complet, prêt à relire et à publier.</b> Tous les liens de PR qu’il contient sont vérifiés. Reste à faire : créer le dépôt de profil et y déposer le fichier. Aucun badge, aucune licence nécessaire pour un README de profil.</p>
+            </div>
+          </div>
+          <div class="doc-links">
+            <a class="btn small accent" href="https://github.com/sapeyasapeya-create" target="_blank" rel="noopener">Profil GitHub ↗</a>
+            <a class="btn small" href="assets/documentation-github.zip" download>README préparé (archive .zip)</a>
+            <a class="btn small" href="#case-studies" data-nav="case-studies">Les 5 études liées</a>
+          </div>
+        </article>
+
+        <article class="doc-card">
+          <div class="doc-top">
+            <h3>2. Portfolio professionnel premium</h3>
+            <span class="doc-status ready">Construit et testé — dépôt à publier</span>
+          </div>
+          <p>Ce site même : Accueil, À propos, Projets avec filtres et fiches détaillées, Open Source, Case Studies FR/EN, Documentation, Qualité &amp; tests, CI/CD et Contact, en mode clair et sombre, responsive. Le README préparé documente les fonctionnalités, la stack, les commandes et le rapport de tests réellement exécuté : <b>Vitest 28/28 et Playwright 9/9, soit 37 tests</b> le 21 décembre 2026, sans taux de couverture inventé.</p>
+          <div class="tags"><span class="tag">HTML / CSS / JavaScript</span><span class="tag">React + TypeScript (logique testée)</span><span class="tag">Vitest</span><span class="tag">React Testing Library</span><span class="tag">Playwright</span></div>
+          <div class="doc-cols">
+            <div>
+              <h4>Aperçu architecture</h4>
+              <div class="flow" aria-label="Architecture du portfolio"><span>Page unique, vues navigables</span><i>→</i><span>Filtres &amp; fiches projets</span><i>→</i><span>Études de cas FR/EN</span><i>→</i><span>Vitest + RTL</span><i>→</i><span>Playwright sur la page réelle</span></div>
+              <p class="doc-note">Architecture et décisions techniques documentées dans le pack (<b>docs/architecture.md</b>, <b>docs/technical-decisions.md</b>). L’arborescence source exacte sera confirmée à la publication du dépôt.</p>
+            </div>
+            <div>
+              <h4>Niveau de documentation</h4>
+              <p class="doc-level"><b>README complet préparé</b> (fonctionnalités, stack, tests avec résultats réels, contribution), plus architecture et ADR. À confirmer avant publication : URL du dépôt, scripts <b>package.json</b> réels, licence — <b>non choisie à ce jour</b> — et badge CI seulement quand un workflow tournera vraiment.</p>
+            </div>
+          </div>
+          <div class="doc-links">
+            <a class="btn small accent" href="#accueil" data-nav="accueil">Démonstration : ce portfolio</a>
+            <a class="btn small" href="#qualite" data-nav="qualite">Rapport de tests (37 tests)</a>
+            <a class="btn small" href="assets/documentation-github.zip" download>README préparé (archive .zip)</a>
+            <a class="btn small" href="https://github.com/sapeyasapeya-create" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+          <p class="doc-note">Lien GitHub du dépôt et lien README public : <b>à venir après publication</b> — ils n’existent pas encore.</p>
+        </article>
+
+        <article class="doc-card">
+          <div class="doc-top">
+            <h3>3. ServiceFlow — démo Salesforce DevOps</h3>
+            <span class="doc-status">Esquisse — à construire puis publier</span>
+          </div>
+          <p>Démo personnelle à <b>données fictives</b> montrant le routage et le suivi de demandes clients dans Salesforce, entourés d’un pipeline DevOps : routage par Flow et files d’attente, échéances SLA avec alertes, tableau de bord, composant LWC de résumé de compte, nettoyage de données, et pipeline GitHub Actions + SFDX (validation de déploiement, tests Apex, lint, sandbox → production, plan de rollback). Ce n’est <b>pas un projet client</b> et aucune certification Salesforce n’est revendiquée.</p>
+          <div class="tags"><span class="tag">Salesforce Flow</span><span class="tag">Lightning Web Components</span><span class="tag">Apex</span><span class="tag">SFDX / Salesforce CLI</span><span class="tag">GitHub Actions</span></div>
+          <div class="doc-cols">
+            <div>
+              <h4>Aperçu architecture</h4>
+              <div class="flow" aria-label="Architecture prévue de ServiceFlow"><span>Demande client</span><i>→</i><span>Flow : routage</span><i>→</i><span>Files d’attente</span><i>→</i><span>Alertes SLA</span><i>→</i><span>Dashboard + LWC</span><i>→</i><span>CI GitHub Actions / SFDX</span></div>
+              <p class="doc-note">Fonctionnalités listées comme <b>prévues</b> tant qu’elles ne sont pas construites et vérifiées dans une org développeur gratuite. Les commandes SFDX du brouillon sont le flux typique, <b>pas encore exécutées pour ce projet</b>.</p>
+            </div>
+            <div>
+              <h4>Niveau de documentation</h4>
+              <p class="doc-level"><b>README de cadrage préparé</b> : statut réel, fonctionnalités prévues distinguées des disponibles, stack, architecture cible, contribution. À confirmer à la construction : édition d’org, version d’API, variables d’environnement, captures d’écran et licence — <b>non choisie</b>. Jamais de secret ou d’identifiant d’org dans le dépôt.</p>
+            </div>
+          </div>
+          <div class="doc-links">
+            <a class="btn small accent" href="assets/documentation-github.zip" download>README préparé (archive .zip)</a>
+            <a class="btn small" href="#projets" data-nav="projets">Fiche ServiceFlow</a>
+            <a class="btn small" href="https://github.com/sapeyasapeya-create" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+          <p class="doc-note">Démonstration publique et dépôt GitHub : <b>pas encore disponibles</b> — la démo sera liée ici seulement quand elle existera et aura été vérifiée.</p>
+        </article>
+      </div>
+
+      <div class="grid2" style="margin-top:2.6rem;align-items:start">
+        <article class="card">
+          <h3>Le standard documentaire réutilisable</h3>
+          <p>Un modèle de README (<b>templates/README_TEMPLATE.md</b>, dans le pack) pour tous les futurs projets : en-tête avec statut réel, présentation, fonctionnalités distinguées en disponibles / en cours / prévues, démonstration vérifiée seulement, stack réelle, architecture avec arborescence réelle, prérequis, installation exacte, configuration sans secret, lancement, tests avec résultats connus, qualité et CI/CD réels, déploiement, contribution, licence réelle ou explicitement non choisie.</p>
+          <ul class="checklist">
+            <li><span><b>Preuve avant affirmation</b> : chaque affirmation renvoie à une PR ou un rapport vérifiable</span></li>
+            <li><span><b>Aucun badge fictif</b> : badge CI seulement si un workflow tourne vraiment</span></li>
+            <li><span><b>Aucune licence inventée</b>, aucun taux de couverture non mesuré</span></li>
+            <li><span><b>CONTRIBUTING.md</b> préparé : signaler un bug, proposer un changement ciblé et testé</span></li>
+          </ul>
+          <div class="cta-row" style="margin-top:1.3rem">
+            <a class="btn accent" href="assets/documentation-github.zip" download>Télécharger audit, README, modèle et checklist (.zip)</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Checklist avant chaque publication</h3>
+          <p>État au 21 décembre 2026 : rien n’est encore publié, la checklist s’appliquera dépôt par dépôt.</p>
+          <ul class="checklist pending">
+            <li><span>Présentation honnête : démo ou client, statut réel</span></li>
+            <li><span>Stack et commandes vérifiées contre le code et les scripts réels</span></li>
+            <li><span>Installation testée dans un environnement propre</span></li>
+            <li><span>Variables d’environnement documentées par nom seulement, aucun secret</span></li>
+            <li><span>Tests documentés avec des résultats réellement exécutés</span></li>
+            <li><span>Architecture et arborescence réelles, captures si disponibles</span></li>
+            <li><span>Liens vérifiés : démo, PR, workflows</span></li>
+            <li><span>Licence identifiée ou explicitement non choisie</span></li>
+            <li><span>Compteur de PR revérifié avant publication</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="sec-head" style="margin-top:3.4rem">
+        <p class="kicker">Vérification</p>
+        <h2>Les preuves derrière la documentation</h2>
+        <p>Les cinq Pull Requests fusionnées citées dans le README de profil et les études de cas — vérifiables directement sur GitHub, diff et revue compris.</p>
+      </div>
+      <div class="pr-links" aria-label="Pull Requests fusionnées vérifiées">
+        <a href="https://github.com/AmerAlali/mutdiff/pull/24" target="_blank" rel="noopener">mutdiff #24 ↗</a>
+        <a href="https://github.com/DeadY2J/factreel/pull/21" target="_blank" rel="noopener">factreel #21 ↗</a>
+        <a href="https://github.com/abodjmal2004/gaza-market-bot/pull/4" target="_blank" rel="noopener">gaza-market-bot #4 ↗</a>
+        <a href="https://github.com/yuefdev/ssd-sentinel/pull/151" target="_blank" rel="noopener">ssd-sentinel #151 ↗</a>
+        <a href="https://github.com/krishnakumar11oct1995-star/orgwright/pull/10" target="_blank" rel="noopener">orgwright #10 ↗</a>
+        <a href="https://github.com/sapeyasapeya-create" target="_blank" rel="noopener">Profil GitHub ↗</a>
+      </div>
+
+      <div class="honest" style="margin-top:2.6rem">
+        <h3>Rapport de modifications — 21 décembre 2026</h3>
+        <p>Créés localement et réunis dans le pack téléchargeable : audit documentaire, sélection des projets, trois README préparés (profil, portfolio, ServiceFlow), modèle de README réutilisable, checklist de publication, CONTRIBUTING, documentation d’architecture et décisions techniques (ADR), rapport. <b>Aucun dépôt créé, aucun push GitHub, aucun dépôt tiers modifié.</b> Avant publication, il reste à confirmer : URLs des dépôts, scripts du portfolio, org et version d’API ServiceFlow, licences, captures d’écran, et badge CI après un workflow réel. La publication se fera dépôt par dépôt, après relecture — en commençant par le README de profil.</p>
+        <div class="cta-row" style="margin-top:1.2rem">
+          <a class="btn" href="#contact" data-nav="contact">Discuter d’une mission →</a>
+          <a class="btn" href="#qualite" data-nav="qualite">Qualité &amp; tests</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= QUALITÉ & TESTS ================= -->
+<div class="page" id="page-qualite">
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Qualité &amp; tests</p>
+        <h2>Une suite de tests réelle, exécutée — pas un taux de couverture inventé.</h2>
+        <p>Stratégie <b>Professional Automated Testing Engineering</b> appliquée à ce portfolio, à partir d’un audit réel de l’existant : Vitest, React Testing Library et Testing Library User Event pour la logique et les composants, Playwright pour les parcours dans un vrai navigateur. Rapport d’exécution du <b>21 décembre 2026</b>.</p>
+      </div>
+
+      <div class="report" role="list" aria-label="Résultats d'exécution">
+        <div class="stat" role="listitem"><div class="num">28<em>/28</em></div><p><span class="pass">✓ Vitest</span> — 5 fichiers : unitaires, hooks et composants (RTL + User Event)</p></div>
+        <div class="stat" role="listitem"><div class="num">9<em>/9</em></div><p><span class="pass">✓ Playwright</span> — Chromium headless, sur la page réelle de ce portfolio</p></div>
+        <div class="stat" role="listitem"><div class="num">37</div><p>tests au total courant, données isolées, aucun appel réseau dans les tests unitaires</p></div>
+      </div>
+
+      <div class="grid2" style="margin-top:1.2rem;align-items:start">
+        <article class="card">
+          <h3>Audit réel de départ</h3>
+          <p>Le compte GitHub <b>sapeyasapeya-create</b> compte <b>76 dépôts publics, tous des forks</b> de projets tiers, et <b>0 dépôt personnel original</b> : les tests et workflows des forks appartiennent aux projets amont et ne me sont pas attribués. Ce portfolio, construit localement, n’avait au départ <b>aucun test automatisé</b> — c’est une page HTML statique, sans framework.</p>
+          <p style="margin-top:.8rem">Répartition honnête des rôles : <b>Playwright teste la page réelle publiée</b> ; <b>Vitest / React Testing Library testent les équivalents React + TypeScript de sa logique critique</b> (filtrage, validation, hooks, états), prêts à être réutilisés tels quels dans une version Next.js. <b>Aucune API propre, aucune authentification</b> dans ce portfolio public : aucun test d’API ou d’auth n’a été fabriqué, aucun compte réel utilisé.</p>
+        </article>
+        <article class="card">
+          <h3>Échecs rencontrés et corrigés pendant l’exécution</h3>
+          <ul class="checklist">
+            <li><span><b>JSX non transformé</b> dans les tests de composants (9 échecs) → runtime JSX automatique configuré dans Vitest</span></li>
+            <li><span><b>DOM non nettoyé</b> entre tests (5 échecs, éléments en double) → <i>cleanup</i> automatique après chaque test</span></li>
+            <li><span><b>Navigateur Playwright absent</b> dans l’environnement → Chromium installé, puis suite relancée</span></li>
+            <li><span><b>Formulaire contact</b> : le lien <i>mailto:</i> naviguait hors page → le test capture le lien généré et vérifie sujet et corps encodés</span></li>
+          </ul>
+          <p style="margin-top:.9rem">Aucun test n’est déclaré réussi sans avoir été exécuté. La couverture de code n’a pas été mesurée : <b>aucun taux n’est revendiqué</b>.</p>
+        </article>
+      </div>
+
+      <div class="sec-head" style="margin-top:3.2rem">
+        <p class="kicker">Audit</p>
+        <h2>État réel, critère par critère</h2>
+        <p>Audit du 21 décembre 2026 : compte GitHub, portfolio construit localement, aucun push, aucune modification de dépôt tiers.</p>
+      </div>
+      <div class="qa-wrap">
+        <table class="qa">
+          <thead><tr><th>Critère</th><th>État réel — preuve ou limite</th></tr></thead>
+          <tbody>
+            <tr><td><b>Tests unitaires</b></td><td><b>Présents</b> — Vitest sur la logique critique : filtrage projets, validation contact, hooks, transformations de données</td></tr>
+            <tr><td><b>Tests composants</b></td><td><b>Présents</b> — React Testing Library + User Event : affichage, interactions, états chargement / erreur / vide</td></tr>
+            <tr><td><b>Tests API</b></td><td><b>Absents</b> — portfolio statique sans API propre ; à ajouter seulement si une API réelle existe, avec mocks</td></tr>
+            <tr><td><b>Tests E2E</b></td><td><b>Présents</b> — Playwright 9/9 sur la page réelle : navigation, filtres, mode sombre, formulaire, Case Studies, Documentation, Qualité &amp; tests, CI/CD</td></tr>
+            <tr><td><b>Couverture</b></td><td><b>Non mesurée</b> — aucun taux revendiqué ; procédure de mesure ci-dessous</td></tr>
+            <tr><td><b>CI automatisée</b></td><td><b>Absente publiquement</b> — aucun dépôt personnel ; workflow GitHub Actions préparé et validé, non poussé</td></tr>
+            <tr><td><b>TypeScript / ESLint</b></td><td>TypeScript utilisé dans les contributions et la logique testée ; vérification <i>tsc --noEmit</i> et ESLint à confirmer dans le dépôt publié, inclus au workflow proposé</td></tr>
+            <tr><td><b>Accessibilité</b></td><td><b>Partiellement testée</b> — requêtes par rôle et libellé, navigation clavier ; audit d’accessibilité complet non revendiqué</td></tr>
+            <tr><td><b>Données de test</b></td><td><b>Isolées</b> — données fictives uniquement, aucun compte réel, aucun secret</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:.9rem">Fonctionnalités critiques protégées : navigation et liens de vérification GitHub, filtrage et fiches projets, validation du formulaire de contact, bascule FR/EN des études de cas, mode sombre, responsive mobile sans débordement horizontal, exactitude des chiffres affichés (33 PR fusionnées, 29 dépôts).</p>
+
+      <div class="sec-head" style="margin-top:3.2rem">
+        <p class="kicker">Stratégie</p>
+        <h2>Trois niveaux, adaptés aux fonctionnalités réelles</h2>
+        <p>Les outils sont adaptés aux technologies et versions réellement présentes dans chaque projet — on n’installe pas systématiquement tout. Prévention des régressions : tout bug corrigé reçoit, quand c’est raisonnable, un test qui échoue avant et passe après ; un échec CI bloque la fusion jusqu’à correction ou justification documentée.</p>
+      </div>
+      <div class="qa-wrap">
+        <table class="qa">
+          <thead><tr><th>Niveau</th><th>Couverture réelle</th><th>Outils</th></tr></thead>
+          <tbody>
+            <tr><td><b>Niveau 1 — Unitaires</b></td><td>Filtrage et comptage des projets par catégorie, validation du formulaire de contact, génération du lien <i>mailto:</i> encodé, formatage des 33 PR fusionnées, déduplication/tri des dépôts, gestion d’erreurs sur entrées invalides</td><td>Vitest</td></tr>
+            <tr><td><b>Hooks</b></td><td><i>useProjectFilter</i> (état initial, filtrage, état vide) et <i>useTheme</i> (bascule clair/sombre, libellé accessible)</td><td>Vitest + RTL <i>renderHook</i></td></tr>
+            <tr><td><b>Niveau 2 — Composants</b></td><td>Affichage et interactions des filtres (<i>aria-pressed</i>), saisie réelle et validation du formulaire, états chargement / erreur / vide / prêt annoncés aux lecteurs d’écran</td><td>React Testing Library + User Event</td></tr>
+            <tr><td><b>Niveau 3 — End-to-end</b></td><td>Navigation entre les pages (dont Case Studies, Documentation, Qualité &amp; tests et CI/CD, avec leurs archives téléchargeables et les limites honnêtes de la CI préparée), filtres Salesforce et Next.js, ouverture/fermeture de la fiche ServiceFlow, mode sombre, formulaire de contact, parcours recruteur complet, mobile 390 px sans débordement horizontal</td><td>Playwright (Chromium)</td></tr>
+            <tr><td><b>API — conditionnel</b></td><td>Seulement si une API réelle existe : réponses HTTP, validation des paramètres, erreurs, données manquantes, délais et erreurs réseau, permissions — avec mocks, sans requête destructive vers la production et sans contourner les contrôles d’accès. <b>Non applicable à ce portfolio statique</b> ; applicable à ServiceFlow ou à un futur backend</td><td>Vitest + mocks</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid2" style="margin-top:2.6rem;align-items:start">
+        <article class="card">
+          <h3>Couverture de code : non mesurée</h3>
+          <p><b>Aucun taux n’est revendiqué.</b> Le portfolio n’est pas encore publié comme dépôt personnel avec son <i>package.json</i> et sa configuration Vitest ; mesurer exigerait d’exécuter la suite complète avec le provider de couverture, ce qui n’a pas été fait. Inventer un pourcentage serait contraire à la transparence de cette page.</p>
+          <p style="margin-top:.8rem"><b>Procédure exacte à la publication du dépôt :</b></p>
+          <ol class="steps-ol" style="margin-top:.6rem">
+            <li>Installer le provider compatible : <code>npm install -D @vitest/coverage-v8</code></li>
+            <li>Configurer <i>vitest.config.ts</i> : provider <i>v8</i>, reporters <i>text / html / lcov</i>, inclusion limitée au code source pertinent, exclusion des tests et fichiers de configuration</li>
+            <li>Exécuter réellement <code>npm run test:coverage</code></li>
+            <li>Lire les quatre métriques : <i>statements, branches, functions, lines</i></li>
+            <li>Distinguer couverture globale et couverture des modules critiques (validation, filtrage, logique métier)</li>
+            <li>Publier le rapport HTML en artefact CI ; badge seulement s’il pointe vers un rapport réel et à jour</li>
+          </ol>
+          <p style="margin-top:.9rem"><b>Objectif progressif indicatif : 70 % sur les modules pertinents</b> — pas sur tout le dépôt — avec une couverture renforcée des fonctions métier critiques et les parcours principaux couverts en E2E. Jamais de tests sans valeur pour gonfler le chiffre.</p>
+        </article>
+        <article class="card">
+          <h3>CI GitHub Actions : préparée, non poussée</h3>
+          <p>Faute de dépôt personnel, <b>aucune CI publique n’existe</b> et aucun badge n’est affiché. Le workflow <i>.github/workflows/tests.yml</i> est <b>prêt à relire</b> (syntaxe YAML validée localement), à ajouter au dépôt lors de sa publication, après confirmation des scripts réels :</p>
+          <ul class="checklist">
+            <li><span><b>Déclencheurs</b> : Pull Requests et push sur <i>main</i></span></li>
+            <li><span><b>Étapes</b> : checkout, Node.js 20, <i>npm ci</i>, typecheck (<i>tsc --noEmit</i>), ESLint, Vitest, installation Chromium, Playwright</span></li>
+            <li><span><b>Rapports</b> publiés en artefacts (Playwright, résultats, couverture), conservés 14 jours</span></li>
+            <li><span><b>Permissions minimales</b> (<i>contents: read</i>), annulation des runs remplacés, aucun secret en clair</span></li>
+          </ul>
+          <p style="margin-top:.9rem">Prochaines étapes honnêtes : publier le portfolio comme dépôt personnel, vérifier le premier run CI, mesurer la couverture, puis seulement afficher un badge. <a href="#cicd" data-nav="cicd">Voir la page CI/CD Engineering →</a> ServiceFlow, démo à données fictives encore à construire, aura ses propres tests avant toute revendication.</p>
+        </article>
+      </div>
+
+      <div class="grid2" style="margin-top:2.6rem;align-items:start">
+        <div>
+          <div class="sec-head" style="margin-bottom:1.2rem">
+            <p class="kicker">Documentation technique</p>
+            <h2 style="font-size:1.5rem">Commandes et scripts</h2>
+          </div>
+          <pre class="code"><span class="c"># Suite téléchargeable — prérequis : Node.js 20+ (testé avec Node 24)</span>
+npm install
+npx playwright install chromium
+
+<span class="c"># Tests unitaires + composants (28 tests)</span>
+npm test            <span class="c"># = vitest run</span>
+
+<span class="c"># Tests end-to-end sur la page réelle (9 tests)</span>
+npm run test:e2e    <span class="c"># = playwright test</span>
+
+<span class="c"># Scripts proposés pour le dépôt publié (à confirmer)</span>
+npm run typecheck     <span class="c"># tsc --noEmit</span>
+npm run lint          <span class="c"># eslint .</span>
+npm run test:watch    <span class="c"># vitest, développement local</span>
+npm run test:coverage <span class="c"># vitest run --coverage</span></pre>
+          <p class="note" style="margin-top:.9rem">Le serveur de test Playwright sert le dossier du portfolio sur <span style="font-family:'JetBrains Mono',monospace">127.0.0.1:4173</span> (voir <span style="font-family:'JetBrains Mono',monospace">playwright.config.ts</span> dans l’archive : adapter le chemin local si besoin). Les scripts proposés et les dépendances à confirmer selon les versions réelles sont dans <span style="font-family:'JetBrains Mono',monospace">package-scripts.json</span> du pack ci-dessous ; aucune commande n’est déclarée validée sans avoir été exécutée.</p>
+          <div class="cta-row" style="margin-top:1.4rem">
+            <a class="btn accent" href="assets/tests-portfolio.zip" download>Télécharger la suite de tests (.zip)</a>
+            <a class="btn" href="assets/testing-engineering.zip" download>Télécharger le pack audit &amp; stratégie (.zip)</a>
+          </div>
+          <p class="note" style="margin-top:.9rem">Le pack contient l’audit, la stratégie en trois niveaux, la procédure de couverture, le workflow GitHub Actions prêt à relire, les scripts proposés et la documentation des commandes.</p>
+        </div>
+        <article class="card">
+          <h3>Organisation de la suite</h3>
+          <ul class="checklist">
+            <li><span><b>src/lib/</b> — logique pure : projets/filtrage, contact/validation, contributions</span></li>
+            <li><span><b>src/hooks/</b> — <i>useProjectFilter</i>, <i>useTheme</i></span></li>
+            <li><span><b>src/components/</b> — <i>ProjectFilter</i>, <i>ContactForm</i>, <i>AsyncStatus</i></span></li>
+            <li><span><b>tests/unit/</b> — 28 tests Vitest, données de test isolées</span></li>
+            <li><span><b>tests/e2e/</b> — 9 tests Playwright sur ce portfolio</span></li>
+          </ul>
+          <p style="margin-top:1rem">Principes appliqués : aucun test artificiel (chaque test vise un comportement visible ou une règle métier), comportement observable plutôt qu’implémentation interne, requêtes par rôle et libellé accessibles (<i>getByRole</i>, <i>getByLabelText</i>, <i>findByRole</i>) plutôt que sélecteurs CSS fragiles, et un rapport qui dit aussi ce qui n’est pas mesuré.</p>
+        </article>
+      </div>
+
+      <div class="card" style="margin-top:1.2rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <h3>Le même niveau d’exigence pour votre projet</h3>
+          <p>Tests pertinents sur les fonctionnalités critiques, exécutés avant livraison, résultats rapportés sans enjolivement.</p>
+        </div>
+        <a class="btn accent" href="#contact" data-nav="contact">Me contacter →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CI/CD ENGINEERING (/cicd) ================= -->
+<div class="page" id="page-cicd">
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">CI/CD Engineering · /cicd</p>
+        <h2>Une pipeline GitHub Actions conçue et préparée — pas encore active, et c’est écrit noir sur blanc.</h2>
+        <p>Audit réel du <b>21 décembre 2026</b>, en lecture seule : mon compte GitHub compte <b>76 dépôts publics, tous des forks, et 0 dépôt personnel original</b>. Il n’existe donc <b>aucune CI publique</b> à montrer, et les workflows présents dans les forks appartiennent aux projets amont. Les quatre workflows ci-dessous sont <b>préparés localement, validés syntaxiquement (parsing YAML), et non poussés</b> : aucune CI ne sera revendiquée comme active avant un <b>premier run vert vérifié</b> sur GitHub.</p>
+      </div>
+
+      <div class="stats" role="list" aria-label="État réel CI/CD" style="margin-top:0">
+        <div class="stat" role="listitem"><div class="num">76</div><p>dépôts publics, <b>100 % de forks</b> de projets tiers</p></div>
+        <div class="stat" role="listitem"><div class="num">0</div><p>dépôt personnel, donc <b>0 CI publique</b> et aucun badge affiché</p></div>
+        <div class="stat" role="listitem"><div class="num">4</div><p>workflows préparés non poussés : <span class="mono">ci</span>, <span class="mono">tests</span>, <span class="mono">security</span>, <span class="mono">deploy</span></p></div>
+        <div class="stat" role="listitem"><div class="num">37</div><p>tests exécutés localement le 21 déc. 2026 : Vitest 28/28, Playwright 9/9</p></div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn accent" href="assets/cicd-engineering.zip" download>Télécharger le pack CI/CD (.zip)</a>
+        <a class="btn" href="#qualite" data-nav="qualite">Qualité &amp; tests →</a>
+        <a class="btn" href="https://github.com/sapeyasapeya-create" target="_blank" rel="noopener">Vérifier le compte GitHub ↗</a>
+      </div>
+      <p class="note" style="margin-top:.9rem">Le pack contient l’audit, l’architecture, les quatre workflows, Dependabot, la sécurité du pipeline, la stratégie branches/PR, la checklist d’activation et le rapport. <b>Aucun push, aucun déploiement, aucun secret, aucun dépôt tiers modifié.</b></p>
+
+      <div class="sec-head" style="margin-top:3.2rem">
+        <p class="kicker">Audit</p>
+        <h2>L’état réel, sans embellissement</h2>
+        <p>Deux projets prioritaires : <b>ce portfolio</b> (construit, testé localement, à publier comme premier dépôt personnel — c’est lui que les workflows ciblent, en Node/TypeScript avec npm) et <b>ServiceFlow</b> (démo Salesforce à données fictives, encore à construire ; sa variante SFDX est documentée, aucun workflow Salesforce n’est actif).</p>
+      </div>
+      <div class="qa-wrap">
+        <table class="qa">
+          <thead><tr><th>Critère</th><th>État réel — preuve ou limite</th></tr></thead>
+          <tbody>
+            <tr><td><b>Dépôts personnels</b></td><td><b>0</b> — 76 dépôts publics, tous des forks ; README, tests et workflows des forks appartiennent aux projets amont et ne me sont pas attribués</td></tr>
+            <tr><td><b>CI publique</b></td><td><b>Absente</b> faute de dépôt personnel ; aucun badge CI affiché</td></tr>
+            <tr><td><b>Tests locaux du portfolio</b></td><td><b>Vitest 28/28 et Playwright 9/9</b> exécutés le 21 décembre 2026 (voir <a href="#qualite" data-nav="qualite">Qualité &amp; tests</a>)</td></tr>
+            <tr><td><b>Couverture de code</b></td><td><b>Non mesurée</b> — aucun taux revendiqué, aucun badge de couverture</td></tr>
+            <tr><td><b>Workflows préparés</b></td><td><b>4 workflows + Dependabot</b>, YAML validé par parsing local, prêts à relire, <b>non poussés</b></td></tr>
+            <tr><td><b>Déploiement</b></td><td><b>Aucun</b> — plateforme non choisie ; le workflow de déploiement est un placeholder manuel qui échoue volontairement (voir ci-dessous)</td></tr>
+            <tr><td><b>À confirmer avant activation</b></td><td>Scripts réels du futur dépôt (<span class="mono">typecheck</span>, <span class="mono">lint</span>, <span class="mono">test</span>, <span class="mono">test:e2e</span>, <span class="mono">build</span>), versions Node/React/TypeScript et <span class="mono">package-lock.json</span> valide pour <span class="mono">npm ci</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" style="margin-top:3.2rem">
+        <p class="kicker">Architecture pipeline</p>
+        <h2>Quatre responsabilités séparées, aucun workflow fourre-tout</h2>
+        <p>Déclenchement sur Pull Request et push sur <span class="mono">main</span> pour les contrôles ; déploiement <b>manuel uniquement</b>, après contrôles verts et autorisation. Chaque contrôle obligatoire qui échoue fait échouer la pipeline.</p>
+      </div>
+      <div class="pipe" role="list" aria-label="Architecture de la pipeline préparée">
+        <div class="pipe-row" role="listitem"><span class="wf">ci.yml</span><span class="step-chip">PR / push main</span><i>→</i><span class="step-chip">checkout</span><i>→</i><span class="step-chip">Node 20 · cache npm</span><i>→</i><span class="step-chip">npm ci</span><i>→</i><span class="step-chip">typecheck</span><i>→</i><span class="step-chip">lint</span><i>→</i><span class="step-chip">build</span></div>
+        <div class="pipe-row" role="listitem"><span class="wf">tests.yml</span><span class="step-chip">PR / push main</span><i>→</i><span class="step-chip">Vitest</span><i>→</i><span class="step-chip">Playwright Chromium</span><i>→</i><span class="step-chip">rapports en artefacts (14 j)</span></div>
+        <div class="pipe-row" role="listitem"><span class="wf">security.yml</span><span class="step-chip">PR / push main / hebdo</span><i>→</i><span class="step-chip">npm audit (rapport)</span><i>+</i><span class="step-chip">Dependabot npm &amp; actions</span></div>
+        <div class="pipe-row manual" role="listitem"><span class="wf">deploy.yml</span><span class="step-chip">manuel : taper DEPLOY</span><i>→</i><span class="step-chip">environment production protégé</span><i>→</i><span class="step-chip">typecheck + tests + build</span><i>→</i><span class="step-chip">plateforme à choisir</span></div>
+      </div>
+      <div class="grid2" style="margin-top:1.2rem;align-items:start">
+        <article class="card">
+          <h3>Principes de conception</h3>
+          <ul class="checklist">
+            <li><span><b>Actions officielles GitHub</b> en versions majeures stables (<span class="mono">checkout@v4</span>, <span class="mono">setup-node@v4</span>, <span class="mono">upload-artifact@v4</span>)</span></li>
+            <li><span><b>Installation reproductible</b> : <span class="mono">npm ci</span> avec lockfile commité (à générer d’abord s’il manque), cache npm</span></li>
+            <li><span><b>Pas d’exécutions redondantes</b> : <span class="mono">concurrency</span> annule les runs remplacés, timeouts par job, noms de jobs explicites</span></li>
+            <li><span><b>Rapports traçables</b> : artefacts de tests conservés 14 jours, aucune donnée sensible</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>ServiceFlow : variante SFDX documentée, non active</h3>
+          <p>La démo Salesforce (données fictives) reste <b>à construire</b>. Sa pipeline cible est séparée du workflow Node : validation SFDX et tests Apex sur org de test, lint LWC, déploiement sandbox, puis production seulement sur <span class="mono">main</span> avec approbation manuelle dans un environment protégé. Les secrets Salesforce (auth JWT/org) vivront uniquement dans les GitHub Environments protégés. Aucune certification Salesforce n’est revendiquée (Trailhead Explorer, préparation Administrator puis Platform Developer I).</p>
+        </article>
+      </div>
+
+      <div class="sec-head" style="margin-top:3.2rem">
+        <p class="kicker">Workflows préparés</p>
+        <h2>Prêts à relire, non poussés</h2>
+        <p>Chaque fichier est dans le pack téléchargeable, sous <span class="mono">.github/workflows/</span>. Statut identique pour les quatre : <b>préparé localement, YAML validé, jamais exécuté sur GitHub</b>.</p>
+      </div>
+      <div class="grid2" style="align-items:start">
+        <article class="card wf-card">
+          <span class="doc-status">Préparé · non poussé</span>
+          <h3>ci.yml — intégration continue</h3>
+          <p>Déclenché sur Pull Request et push <span class="mono">main</span> : checkout, Node 20 avec cache npm, <span class="mono">npm ci</span>, <span class="mono">npm run typecheck</span>, <span class="mono">npm run lint</span>, <span class="mono">npm run build</span>. Rapide et bloquant : si un contrôle obligatoire échoue, la pipeline échoue.</p>
+        </article>
+        <article class="card wf-card">
+          <span class="doc-status">Préparé · non poussé</span>
+          <h3>tests.yml — tests automatisés</h3>
+          <p>Vitest (unitaires et composants), installation de Chromium, Playwright (end-to-end), puis publication des rapports (<span class="mono">playwright-report/</span>, <span class="mono">test-results/</span>, <span class="mono">coverage/</span> si elle existe) en artefacts, même en cas d’échec, rétention 14 jours.</p>
+        </article>
+        <article class="card wf-card">
+          <span class="doc-status">Préparé · non poussé</span>
+          <h3>security.yml + Dependabot</h3>
+          <p><span class="mono">npm audit --audit-level=high</span> en <b>rapport non bloquant par défaut</b> : on évalue gravité et pertinence avant de bloquer une livraison. Déclenchement PR, push <span class="mono">main</span> et hebdomadaire. Dependabot surveille npm et les GitHub Actions, 5 PR ouvertes maximum par écosystème.</p>
+        </article>
+        <article class="card wf-card">
+          <span class="doc-status">Manuel · placeholder</span>
+          <h3>deploy.yml — déploiement conditionnel</h3>
+          <p><b>Déclenchement manuel uniquement</b> (<span class="mono">workflow_dispatch</span>) : il faut taper <span class="mono">DEPLOY</span> pour confirmer, le job tourne dans l’<span class="mono">environment production</span> protégé (approbation requise), relance typecheck, tests et build — puis <b>échoue volontairement</b> (<span class="mono">exit 1</span>) tant que la plateforme de déploiement n’est pas choisie. En l’état, il ne déploie rien : c’est un garde-fou, pas une panne. Aucune production automatique sans autorisation initiale explicite ; preview sur PR seulement si la plateforme retenue le permet.</p>
+        </article>
+      </div>
+
+      <div class="grid2" style="margin-top:2.6rem;align-items:start">
+        <article class="card">
+          <h3>Permissions minimales &amp; sécurité du pipeline</h3>
+          <ul class="checklist">
+            <li><span><span class="mono">permissions: contents: read</span> par défaut dans chaque workflow ; élargir par job seulement si nécessaire et justifié</span></li>
+            <li><span><b>Secrets</b> uniquement via GitHub Secrets / Environments protégés — jamais dans le code, les logs ou les artefacts, jamais affichés</span></li>
+            <li><span><span class="mono">pull_request</span> (pas <span class="mono">pull_request_target</span>) pour le code non fiable ; aucun secret exposé aux PR de forks</span></li>
+            <li><span>Actions officielles en <span class="mono">@v4</span> ; épinglage par SHA envisageable pour un dépôt sensible</span></li>
+            <li><span>Plus tard, si justifié : CodeQL, secret scanning, signature des artefacts</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Stratégie branches &amp; Pull Requests</h3>
+          <ul class="checklist">
+            <li><span><b><span class="mono">main</span> protégée</b> : aucun push direct, PR obligatoire, contrôles CI requis (ci + tests), conversations résolues avant fusion</span></li>
+            <li><span>Branches courtes : <span class="mono">feature/…</span>, <span class="mono">fix/…</span>, <span class="mono">docs/…</span>, <span class="mono">test/…</span>, <span class="mono">ci/…</span></span></li>
+            <li><span>PR petites, un objectif, description problème / solution / tests exécutés, captures si interface</span></li>
+            <li><span>Commits conventionnels si pertinent (<span class="mono">feat:</span>, <span class="mono">fix:</span>, <span class="mono">test:</span>, <span class="mono">docs:</span>, <span class="mono">ci:</span>) ; fusion en squash, branche supprimée après fusion</span></li>
+            <li><span>Au moins une relecture — même en solo, relire le diff à froid — et répondre à chaque commentaire</span></li>
+          </ul>
+          <p style="margin-top:.9rem">La protection de branche s’activera dans GitHub Settings une fois le dépôt personnel créé : elle n’est pas activable depuis ce pack local.</p>
+        </article>
+      </div>
+
+      <div class="grid2" style="margin-top:2.6rem;align-items:start">
+        <article class="card">
+          <h3>Checklist d’activation, dans l’ordre</h3>
+          <ul class="checklist pending">
+            <li><span>Créer le dépôt personnel du portfolio sur GitHub (avec mon autorisation)</span></li>
+            <li><span>Confirmer <span class="mono">package.json</span> : scripts et versions réelles Node / React / TypeScript</span></li>
+            <li><span>Committer un <span class="mono">package-lock.json</span> valide (sinon adapter <span class="mono">npm ci</span>)</span></li>
+            <li><span>Copier <span class="mono">.github/workflows/</span> et <span class="mono">dependabot.yml</span> après relecture</span></li>
+            <li><span>Ouvrir une PR de test, vérifier le <b>premier run</b> CI/tests, corriger les échecs réels</span></li>
+            <li><span>Protéger <span class="mono">main</span> : PR et contrôles requis</span></li>
+            <li><span>Choisir la plateforme, remplacer le placeholder de <span class="mono">deploy.yml</span>, créer l’environment <span class="mono">production</span> protégé</span></li>
+            <li><span>Mesurer la couverture avant tout badge</span></li>
+            <li><span>ServiceFlow : construire la démo, puis pipeline SFDX séparée</span></li>
+            <li><span><b>Ne jamais annoncer CI ou déploiement actifs avant un run vert vérifié</b></span></li>
+          </ul>
+        </article>
+        <div>
+          <div class="sec-head" style="margin-bottom:1.2rem">
+            <p class="kicker">Pack téléchargeable</p>
+            <h2 style="font-size:1.5rem">Ce que contient l’archive</h2>
+          </div>
+          <pre class="code wrap">cicd-engineering.zip
+├─ AUDIT-CICD.md
+├─ ARCHITECTURE-CICD.md
+├─ SECURITE-PIPELINE.md
+├─ STRATEGIE-BRANCHES-PR.md
+├─ CHECKLIST-ACTIVATION.md
+├─ RAPPORT.md
+└─ .github/
+   ├─ dependabot.yml
+   └─ workflows/
+      ├─ ci.yml
+      ├─ tests.yml
+      ├─ security.yml
+      └─ deploy.yml  <span class="c">(manuel, placeholder)</span></pre>
+          <div class="cta-row" style="margin-top:1.4rem">
+            <a class="btn accent" href="assets/cicd-engineering.zip" download>Télécharger le pack CI/CD (.zip)</a>
+            <a class="btn" href="assets/testing-engineering.zip" download>Pack tests (.zip)</a>
+          </div>
+          <p class="note" style="margin-top:.9rem">Limites honnêtes : scripts, lockfile et plateforme restent à confirmer dans le futur dépôt ; ServiceFlow est à construire ; le déploiement est un placeholder non fonctionnel, volontairement. Rien n’est actif tant qu’un premier run vert n’est pas vérifié sur GitHub.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.2rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <h3>Le même niveau d’exigence pour votre pipeline</h3>
+          <p>Permissions minimales, contrôles bloquants pertinents, déploiement conditionnel et jamais de badge sans run vert derrière.</p>
+        </div>
+        <a class="btn accent" href="#contact" data-nav="contact">Me contacter →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="page" id="page-contact">
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Contact</p>
+        <h2>Parlons de votre projet.</h2>
+        <p>Disponible immédiatement, en télétravail depuis Ottawa. Réponse en français ou en anglais.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="card">
+          <div class="contact-line">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 7L22 7"/></svg></span>
+            <div><small>Courriel</small><a href="mailto:sapeyasapeya@gmail.com">sapeyasapeya@gmail.com</a></div>
+            <button class="copy-btn" type="button" id="copyEmail">Copier</button>
+          </div>
+          <div class="contact-line">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91-.11-.94-.21-2.38.04-3.4l1.2-5.06s-.3-.61-.3-1.51c0-1.42.82-2.48 1.85-2.48.87 0 1.29.65 1.29 1.44 0 .88-.56 2.19-.85 3.4-.24 1.02.51 1.85 1.51 1.85 1.82 0 3.21-1.91 3.21-4.68 0-2.45-1.76-4.16-4.27-4.16a4.43 4.43 0 0 0-4.61 4.44c0 .88.34 1.82.76 2.33.08.1.1.19.07.3l-.28 1.15c-.05.19-.15.23-.35.14-1.32-.61-2.14-2.53-2.14-4.08 0-3.32 2.41-6.37 6.96-6.37 3.65 0 6.49 2.6 6.49 6.09 0 3.63-2.29 6.56-5.47 6.56-1.07 0-2.07-.55-2.42-1.21l-.66 2.51c-.24.92-.88 2.07-1.32 2.77A11.5 11.5 0 1 0 12 .5Z"/></svg></span>
+            <div><small>GitHub</small><a href="https://github.com/sapeyasapeya-create" target="_blank" rel="noopener">github.com/sapeyasapeya-create</a></div>
+          </div>
+          <div class="contact-line">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg></span>
+            <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/sophonie-sapeya-kanedja-5459361a9/" target="_blank" rel="noopener">Sophonie Sapeya Kanedja</a></div>
+          </div>
+          <div class="contact-line">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.3-7-11a7 7 0 1 1 14 0c0 5.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+            <div><small>Localisation &amp; disponibilité</small><b>Ottawa, Canada · Télétravail · Disponible immédiatement</b></div>
+          </div>
+          <div class="contact-line">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+            <div><small>TJM Free-Work</small><b>200 $US / jour</b></div>
+          </div>
+        </div>
+        <form class="card" id="contactForm" aria-label="Préparer un courriel">
+          <h3 style="font-size:1.2rem">Préparer un courriel</h3>
+          <p class="note" style="margin:-.4rem 0 0">Ce formulaire ouvre votre messagerie avec le message pré-rempli — rien n’est envoyé depuis cette page.</p>
+          <label>Votre nom<input name="nom" autocomplete="name" placeholder="Ex. : Marie Tremblay" required></label>
+          <label>Type de mission
+            <select name="type">
+              <option>Développement web (React / TypeScript)</option>
+              <option>Salesforce (Flow, LWC, Apex)</option>
+              <option>DevOps / CI-CD (GitHub Actions, SFDX)</option>
+              <option>Autre demande</option>
+            </select>
+          </label>
+          <label>Votre message<textarea name="message" placeholder="Décrivez votre besoin, vos délais et votre contexte…" required></textarea></label>
+          <button class="btn accent" type="submit" style="justify-content:center">Ouvrir dans ma messagerie →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<!-- ================= FICHES DÉTAILLÉES ================= -->
+<dialog id="dlg-serviceflow" aria-labelledby="dlg-sf-t">
+  <div class="dlg-head"><h3 id="dlg-sf-t">ServiceFlow — fiche détaillée</h3><button class="dlg-close" type="button" data-close aria-label="Fermer">✕</button></div>
+  <div class="dlg-body">
+    <h4>Nature du projet</h4>
+    <p>Démo personnelle à données fictives, construite pour démontrer une chaîne Salesforce DevOps complète de bout en bout. Aucun client, aucune donnée réelle.</p>
+    <h4>Problématique</h4>
+    <p>Dans une organisation de services, les demandes entrantes sont souvent triées à la main : routage lent, échéances SLA suivies de mémoire, données dupliquées. Résultat : des délais qui dérapent sans alerte.</p>
+    <h4>Objectif</h4>
+    <p>Automatiser le routage et la surveillance des SLA dans Salesforce, avec une livraison DevOps propre : versionnée, testée et réversible.</p>
+    <h4>Technologies</h4>
+    <div class="tags" style="margin:0"><span class="tag">Salesforce Flow</span><span class="tag">LWC</span><span class="tag">Apex</span><span class="tag">SFDX</span><span class="tag">GitHub Actions</span><span class="tag">CI/CD</span></div>
+    <h4>Fonctionnalités développées</h4>
+    <ul>
+      <li>Routage automatique des demandes par règles métier Salesforce Flow</li>
+      <li>Alertes SLA avant échéance, avec escalade</li>
+      <li>Tableau de bord Lightning Web Components (demandes, SLA, alertes)</li>
+      <li>Nettoyage et déduplication de données</li>
+      <li>Tests Apex et pipeline GitHub Actions / SFDX</li>
+      <li>Procédure de rollback documentée</li>
+    </ul>
+    <h4>Architecture technique</h4>
+    <p>Flow pour l’orchestration déclarative, Apex pour la logique et les traitements par lots, LWC pour l’interface, SFDX pour le versionnement des métadonnées et GitHub Actions pour l’intégration et le déploiement continus.</p>
+    <h4>Difficultés &amp; solutions</h4>
+    <p>Articuler logique déclarative (Flow) et code (Apex) sans duplication : la règle retenue est Flow pour le routage lisible par le métier, Apex testé pour tout ce qui exige du calcul ou du traitement de masse. Le rollback est préparé avant chaque déploiement, pas improvisé après.</p>
+    <h4>Résultat</h4>
+    <p>Une démo fonctionnelle qui sert de preuve de compétence Salesforce DevOps en entretien et en candidature — présentée comme telle, sans métriques client inventées.</p>
+    <h4>Liens</h4>
+    <p><a href="https://github.com/sapeyasapeya-create" target="_blank" rel="noopener">Profil GitHub ↗</a> · Démonstration sur demande via la page Contact.</p>
+  </div>
+</dialog>
+
+<dialog id="dlg-opensource" aria-labelledby="dlg-os-t">
+  <div class="dlg-head"><h3 id="dlg-os-t">Contributions Open Source — fiche détaillée</h3><button class="dlg-close" type="button" data-close aria-label="Fermer">✕</button></div>
+  <div class="dlg-body">
+    <h4>Nature</h4>
+    <p>Contribution bénévole à des projets collaboratifs : 33 Pull Requests fusionnées au 20 décembre 2026, dans plus de vingt dépôts. Ce sont des contributions à des projets existants, pas 33 projets indépendants.</p>
+    <h4>Problématique</h4>
+    <p>Les projets Open Source avancent grâce à des contributions ciblées : corrections, fonctionnalités, fiabilisation. Encore faut-il qu’elles passent la revue des mainteneurs.</p>
+    <h4>Objectif</h4>
+    <p>Contribuer utilement tout en démontrant, de façon publique et vérifiable, ma capacité à travailler dans le code d’équipes tierces.</p>
+    <h4>Technologies</h4>
+    <div class="tags" style="margin:0"><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">GitHub Actions</span></div>
+    <h4>Interventions</h4>
+    <ul>
+      <li>Corrections de bugs et ajustements ciblés</li>
+      <li>Ajouts de fonctionnalités en petites Pull Requests relues</li>
+      <li>Réponses aux revues de code des mainteneurs jusqu’à fusion</li>
+      <li>Dépôts exemples : DeskcommCRM, aiowapy, FactReel, SELLABLE, TinyBench.Tools, salesforce-devops, setup-oras…</li>
+    </ul>
+    <h4>Difficultés &amp; solutions</h4>
+    <p>Chaque dépôt a ses conventions, ses tests et ses attentes de revue. La méthode : lire avant d’écrire, limiter le périmètre de chaque PR, et traiter chaque commentaire de revue comme une spécification.</p>
+    <h4>Résultat</h4>
+    <p>33 Pull Requests fusionnées, vérifiables sur GitHub. Transparence : 0 point Drips gagné à ce jour ; une PR Drips (mimir #1262) est en cours de revue.</p>
+    <h4>Liens</h4>
+    <p><a href="https://github.com/sapeyasapeya-create" target="_blank" rel="noopener">Vérifier sur GitHub ↗</a></p>
+  </div>
+</dialog>
+
+<dialog id="dlg-exemple" aria-labelledby="dlg-ex-t">
+  <div class="dlg-head"><h3 id="dlg-ex-t">Format de fiche — exemple à remplacer</h3><button class="dlg-close" type="button" data-close aria-label="Fermer">✕</button></div>
+  <div class="dlg-body">
+    <h4>Pourquoi un exemple ?</h4>
+    <p>Ce portfolio ne présente aucun projet fictif comme une réalisation. Cet emplacement montre le format qu’aura la fiche du premier projet client React / Next.js livré.</p>
+    <h4>Structure prévue</h4>
+    <ul>
+      <li>Nom du projet et capture d’écran</li>
+      <li>Problématique et objectif</li>
+      <li>Technologies utilisées</li>
+      <li>Fonctionnalités développées</li>
+      <li>Architecture technique</li>
+      <li>Difficultés rencontrées et solutions apportées</li>
+      <li>Résultat mesuré, lien GitHub et lien de démonstration</li>
+    </ul>
+    <h4>En attendant</h4>
+    <p>Mes preuves actuelles sont la démo ServiceFlow et mes 33 Pull Requests fusionnées — toutes deux vérifiables.</p>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sophonie Sapeya Kanedja · Ottawa, Canada</span>
+    <nav aria-label="Pied de page">
+      <a href="#accueil" data-nav="accueil">Accueil</a>
+      <a href="#projets" data-nav="projets">Projets</a>
+      <a href="#opensource" data-nav="opensource">Open Source</a>
+      <a href="#case-studies" data-nav="case-studies">Case Studies</a>
+      <a href="#documentation" data-nav="documentation">Documentation</a>
+      <a href="#qualite" data-nav="qualite">Qualité &amp; tests</a>
+      <a href="#cicd" data-nav="cicd">CI/CD</a>
+      <a href="https://github.com/sapeyasapeya-create" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/sophonie-sapeya-kanedja-5459361a9/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var PAGES = ["accueil","apropos","projets","opensource","case-studies","documentation","qualite","cicd","contact"];
+  var TITLES = {
+    accueil:"Sophonie Sapeya Kanedja — Développeur web & Salesforce DevOps",
+    apropos:"À propos — Sophonie Sapeya Kanedja",
+    projets:"Projets — Sophonie Sapeya Kanedja",
+    opensource:"Contributions Open Source — 33 PR fusionnées",
+    "case-studies":"Open Source Engineering Case Studies — Sophonie Sapeya Kanedja",
+    documentation:"Technical Documentation & Engineering — Sophonie Sapeya Kanedja",
+    qualite:"Qualité & tests — Vitest, React Testing Library, Playwright",
+    cicd:"CI/CD Engineering — GitHub Actions préparé, non poussé",
+    contact:"Contact — Sophonie Sapeya Kanedja"
+  };
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function showStudy(sub){
+    var list = document.getElementById("csList");
+    var found = sub ? document.getElementById("detail-" + sub) : null;
+    document.querySelectorAll(".cs-detail").forEach(function(d){ d.classList.toggle("active", d === found); });
+    list.hidden = !!found;
+    if (found){
+      var h = found.querySelector("h2");
+      if (h) h.focus({preventScroll:true});
+    }
+  }
+  function showPage(name, focus, sub){
+    if (PAGES.indexOf(name) === -1) name = "accueil";
+    if (name === "case-studies") showStudy(sub);
+    PAGES.forEach(function(p){
+      document.getElementById("page-"+p).classList.toggle("active", p===name);
+    });
+    document.querySelectorAll(".navlinks a").forEach(function(a){
+      if (a.getAttribute("data-nav")===name) a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    });
+    document.title = TITLES[name];
+    window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
+    revealInit();
+    countInit();
+    if (focus) document.getElementById("main").setAttribute("tabindex","-1"), document.getElementById("main").focus({preventScroll:true});
+  }
+  function fromHash(){
+    var h = (location.hash||"").replace(/^#\/?/,"");
+    var parts = h.split("/");
+    showPage(parts[0] || "accueil", false, parts[1] || "");
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+
+  /* Theme toggle (in-memory only) */
+  var themeBtn = document.getElementById("themeBtn");
+  function currentDark(){
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function paintThemeBtn(){ themeBtn.textContent = currentDark() ? "☀️" : "🌙"; }
+  themeBtn.addEventListener("click", function(){
+    document.documentElement.setAttribute("data-theme", currentDark() ? "light" : "dark");
+    paintThemeBtn();
+  });
+  paintThemeBtn();
+
+  /* Reveal on scroll */
+  var io = ("IntersectionObserver" in window && !reduced) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, {threshold:.12}) : null;
+  function revealInit(){
+    document.querySelectorAll(".page.active .reveal:not(.in)").forEach(function(el){
+      if (io) io.observe(el); else el.classList.add("in");
+    });
+  }
+
+  /* Animated counters */
+  function countInit(){
+    document.querySelectorAll(".page.active [data-count]").forEach(function(el){
+      if (el.dataset.done) return;
+      el.dataset.done = "1";
+      var target = parseInt(el.getAttribute("data-count"),10);
+      if (reduced){ el.textContent = target; return; }
+      var start = null;
+      function step(ts){
+        if (!start) start = ts;
+        var p = Math.min((ts-start)/1100, 1);
+        el.textContent = Math.round(target * (1-Math.pow(1-p,3)));
+        if (p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  revealInit(); countInit();
+
+  /* Project filters */
+  var filterBtns = document.querySelectorAll(".filter");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-filter"), visible = 0;
+      document.querySelectorAll("#projGrid .proj").forEach(function(card){
+        var show = f==="all" || card.getAttribute("data-cats").split(" ").indexOf(f) !== -1;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      document.getElementById("emptyFilter").classList.toggle("show", visible===0);
+    });
+  });
+
+  /* Dialogs */
+  document.querySelectorAll("[data-open]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var dlg = document.getElementById(btn.getAttribute("data-open"));
+      if (dlg && dlg.showModal) dlg.showModal();
+    });
+  });
+  document.querySelectorAll("dialog").forEach(function(dlg){
+    dlg.querySelectorAll("[data-close]").forEach(function(b){
+      b.addEventListener("click", function(){ dlg.close(); });
+    });
+    dlg.addEventListener("click", function(e){
+      var r = dlg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+    });
+  });
+
+  /* Copy email */
+  var copyBtn = document.getElementById("copyEmail");
+  copyBtn.addEventListener("click", function(){
+    var email = "sapeyasapeya@gmail.com";
+    function done(){ copyBtn.textContent = "Copié ✓"; setTimeout(function(){ copyBtn.textContent="Copier"; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done, function(){ copyBtn.textContent = email; });
+    } else { copyBtn.textContent = email; }
+  });
+
+  /* Contact form -> mailto (no fake submit) */
+  document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var fd = new FormData(e.target);
+    var subject = "Mission — " + fd.get("type") + " (" + fd.get("nom") + ")";
+    var body = "Bonjour Sophonie,\n\n" + fd.get("message") + "\n\n— " + fd.get("nom");
+    var a = document.createElement("a");
+    a.href = "mailto:sapeyasapeya@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  /* Case Studies FR/EN toggle */
+  document.querySelectorAll(".lang-toggle button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var lang = btn.getAttribute("data-lang");
+      document.querySelectorAll(".lang-toggle button").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      document.querySelectorAll("#page-case-studies .lang-fr").forEach(function(el){ el.hidden = lang !== "fr"; });
+      document.querySelectorAll("#page-case-studies .lang-en").forEach(function(el){ el.hidden = lang !== "en"; });
+    });
+  });
+
+  /* Copy Free-Work short versions */
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var box = document.getElementById(btn.getAttribute("data-copy"));
+      if (!box) return;
+      var lines = [box.querySelector("summary").textContent.trim()];
+      box.querySelectorAll("dl > div").forEach(function(row){
+        lines.push(row.querySelector("dt").textContent.trim() + " : " + row.querySelector("dd").textContent.trim());
+      });
+      var text = lines.join("\n");
+      function done(){ var old = btn.textContent; btn.textContent = "Copié ✓"; setTimeout(function(){ btn.textContent = old; }, 2000); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ btn.textContent = text; });
+      } else { btn.textContent = text; }
+    });
+  });
+})();
+</script>
+</body>
+</html>
