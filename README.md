@@ -8,7 +8,7 @@ Portfolio **Salesforce DevOps** de **Sophonie Sapeya Kanedja**, présentant son 
 
 ## Points saillants
 
-- **89 pull requests fusionnées** (au 25 décembre 2026) dans le cadre du développement du portfolio
+- **93 pull requests fusionnées** (au 26 décembre 2026). Fusions récentes : [Musical-Match-Saga #695](https://github.com/hannahro15/Musical-Match-Saga/pull/695), [claude-code-blueprint #113](https://github.com/faizkhairi/claude-code-blueprint/pull/113), [talent #13](https://github.com/skelf-labs/talent/pull/13), [khairan #1271](https://github.com/khairan-app/khairan/pull/1271)
 - **Études de cas** détaillant des projets et des réalisations Salesforce DevOps
 - **Documentation** du projet et de son fonctionnement
 - **CI/CD préparée** pour la livraison continue
